@@ -5,3 +5,5 @@ hd.querySelector('.mb').onclick=()=>{d.showModal();const i=Math.max(0,cur);as[i]
 d.querySelector('.x').onclick=()=>d.close();d.onclose=()=>show(-1);
 as.forEach((a,i)=>{a.onpointerenter=a.onfocus=()=>show(i);a.onclick=()=>d.close()});
 const io=new IntersectionObserver(es=>es.forEach(e=>{const i=as.findIndex(a=>a.hash==='#'+e.target.id);if(e.isIntersecting)cur=i;else if(cur===i)cur=-1}),{rootMargin:'-50% 0px -49%'});as.forEach(a=>io.observe(document.querySelector(a.hash)));
+// Over the red booking area the red lines of the menu button turn white
+new IntersectionObserver(([e])=>document.querySelector('header').classList.toggle('red',e.isIntersecting),{rootMargin:'-8% 0px -91%'}).observe(document.getElementById('booking'));

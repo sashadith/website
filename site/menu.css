@@ -2,7 +2,7 @@
 header{position:fixed;z-index:9;inset:0 0 auto;pointer-events:none}header>*{pointer-events:auto}header a{display:block}
 header{display:flex;justify-content:flex-end;padding:22px var(--pad)}
 .mb{border:0;background:none;padding:10px 0;cursor:pointer;display:flex;align-items:center;gap:16px;font:italic 900 44px/1 var(--big);text-transform:uppercase;text-shadow:0 2px 14px #000c}
-.mb b{display:grid;gap:7px;width:46px;transform:skewX(-12deg)}.mb b i{height:6px;background:var(--red);box-shadow:0 1px 8px #000b;transition:transform .35s var(--out);transform-origin:right}.mb b i+i{transform:scaleX(.6)}.mb:hover b i+i{transform:none}
+.mb b{display:grid;gap:7px;width:46px;transform:skewX(-12deg)}.mb b i{height:6px;background:var(--red);box-shadow:0 1px 8px #000b;transition:transform .35s var(--out);transform-origin:right}.red .mb:not(.x) b i{background:var(--ink)}.mb b i+i{transform:scaleX(.6)}.mb:hover b i+i{transform:none}
 dialog.full{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow:hidden}
 dialog.full::backdrop{background:none}
 .full .bg>*{position:absolute;inset:0 0 0 34%;width:66%;height:100%;object-fit:cover;object-position:50% 22%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);opacity:0;transform:scale(1.06);transition:opacity .45s,transform .9s var(--out)}
