@@ -217,7 +217,7 @@ tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d={ArrowRight:1
 $('form').onsubmit=async e=>{e.preventDefault();const f=e.target;let bad;
  for(const [n,m] of [['name','Please enter your name.'],['email','Please enter a valid email address.'],['text','Please write a short message.']]){const i=f.elements[n],ok=i.value.trim()&&i.validity.valid;i.setAttribute('aria-invalid',!ok);i.nextElementSibling.textContent=ok?'':m;if(!ok)bad??=i}
  if(bad){bad.focus();$('sent').textContent='';return}
- const btn=f.querySelector('.send'),label=btn.firstChild,say=t=>$('sent').textContent=t;if(btn.disabled)return;
+ const btn=f.querySelector('.send'),label=btn.firstChild,say=t=>{$('sent').textContent=t;if(t)$('sent').scrollIntoView({block:'center'})};if(btn.disabled)return;
  btn.disabled=true;label.textContent='Sending';say('');
  let ok=false;try{ok=(await fetch('/api/contact',{method:'POST',body:new URLSearchParams(new FormData(f))})).ok}catch{}
  btn.disabled=false;label.textContent='Send';
