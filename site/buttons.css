@@ -1,0 +1,12 @@
+/* Buttons: painted like the logo, light glows up behind the stroke on hover. ON = main or selected button */
+.key{font:italic 900 33px/1 var(--big);text-transform:uppercase;white-space:nowrap;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:3px 34px 0 22px;border:0;background:none;color:var(--ink);cursor:pointer;transform:rotate(-2deg);--g:246 242 241;transition:transform .2s var(--out)}
+/* The glow is its own layer under a solid stroke, so it never tints the paint or the label */
+.key::after{content:"";position:absolute;inset:2px 4px 2px 0;z-index:-2;border-radius:16px;background:rgb(var(--g));filter:blur(15px);opacity:0;transition:opacity .3s}
+.key:is(:hover,:focus-visible)::after{opacity:.8}
+.key.xl{font-size:54px;min-height:104px;padding:5px 82px 0 42px;color:#12080a}
+.key::before{content:"";position:absolute;inset:-4px -10px;z-index:-1;background:var(--ink);-webkit-mask:url(media/brush1.png) center/100% 100%;mask:url(media/brush1.png) center/100% 100%}
+.key:nth-child(even)::before{-webkit-mask-image:url(media/brush2.png);mask-image:url(media/brush2.png)}
+.key:not(.xl)::before{background:#262425}.key:not(.xl,.lit,[aria-selected=true],[aria-pressed=true])::after{background:rgb(var(--g)/.6)}
+.key:is(.lit,[aria-selected=true],[aria-pressed=true]){color:#fff;--g:255 30 58}.key.key:is(.lit,[aria-selected=true],[aria-pressed=true])::before{background:var(--red)}
+.key:active{transform:rotate(-2deg) scale(.96)}.keys{gap:18px}
+@media(max-width:760px){.keys{gap:12px}.single .keys{gap:2px}.key.xl{font-size:44px;min-height:84px;padding:4px 66px 0 32px}}
