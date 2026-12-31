@@ -55,11 +55,11 @@ const screens=plan.map(([n,x,z,w,h,ry],i)=>{
 // Moving light beams
 const beamM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,
   uniforms:{amp:{value:0}},vertexShader:`varying vec2 u;varying vec3 c;void main(){u=uv;c=instanceColor;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform float amp;varying vec2 u;varying vec3 c;void main(){float x=abs(u.x-.5)*2.;float a=pow(1.-x,2.5)*pow(u.y,1.7)*(.34+amp*.9);gl_FragColor=vec4(c*a,a);}`});
-const NB=phone?8:14,bg=new T.PlaneGeometry(2.4,17);bg.translate(0,-8.5,0);
-{const p=bg.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)>-1)p.setX(i,p.getX(i)*.12)}
+  fragmentShader:`uniform float amp;varying vec2 u;varying vec3 c;void main(){float x=abs(u.x-.5)*2.;float a=pow(1.-x,1.7)*pow(u.y,1.7)*(.42+amp*.9);gl_FragColor=vec4(c*a,a);}`});
+const NB=phone?8:14,bg=new T.PlaneGeometry(1,17,2,14);bg.translate(0,-8.5,0);
+{const p=bg.attributes.position;for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)*(.55-p.getY(i)*.2))}
 const beams=new T.InstancedMesh(bg,beamM,NB),D=new T.Object3D();
-for(let i=0;i<NB;i++)beams.setColorAt(i,new T.Color(i%3?'#ff2440':'#ffe9dc'));
+for(let i=0;i<NB;i++)beams.setColorAt(i,new T.Color(i%2?'#ff1f3a':'#1a5cff'));
 beams.frustumCulled=false;S.add(beams);
 
 // Sparks in the air

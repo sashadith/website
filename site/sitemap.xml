@@ -1,2 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://sashadith.com/</loc><lastmod>2026-12-31</lastmod></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://sashadith.com/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sashadith.com/"/><xhtml:link rel="alternate" hreflang="de" href="https://sashadith.com/de/"/><xhtml:link rel="alternate" hreflang="ru" href="https://sashadith.com/ru/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sashadith.com/"/></url>
+<url><loc>https://sashadith.com/de/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sashadith.com/"/><xhtml:link rel="alternate" hreflang="de" href="https://sashadith.com/de/"/><xhtml:link rel="alternate" hreflang="ru" href="https://sashadith.com/ru/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sashadith.com/"/></url>
+<url><loc>https://sashadith.com/ru/</loc><lastmod>2026-12-31</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://sashadith.com/"/><xhtml:link rel="alternate" hreflang="de" href="https://sashadith.com/de/"/><xhtml:link rel="alternate" hreflang="ru" href="https://sashadith.com/ru/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://sashadith.com/"/></url>
+</urlset>
