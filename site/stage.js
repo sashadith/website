@@ -48,9 +48,9 @@ void main(){
   if(mirror>.5){q.x+=sin(u.y*70.+time*1.6)*.006+sin(u.y*23.-time)*.008;}
   vec3 c=texture2D(map,cell.xy+clamp(q,.004,.996)*cell.zw).rgb;
   if(vid>.5)c=mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c)); // browsers hand video over undecoded
-  vec2 g=fract(u*grid)-.5;                                  // LED dots, fading with distance and when the screen fills the view
-  float dot_=smoothstep(.52,.2,length(g));
-  float near=smoothstep(.16,.5,1./(fwidth(u.x*grid.x)*4.+.001))*(1.-fill);
+  // LED dots, fading with distance. While the screen grows to fill the view they give way to dots half the size, so the grid stays fine
+  float dot_=mix(smoothstep(.52,.2,length(fract(u*grid)-.5)),smoothstep(.52,.2,length(fract(u*grid*2.)-.5)),fill);
+  float near=smoothstep(.16,.5,1./(fwidth(u.x*grid.x)*(4.+4.*fill)+.001));
   c*=mix(1.,.35+1.05*dot_,near*.75);
   vec2 e=min(u,1.-u);float edge=smoothstep(0.,.012,min(e.x,e.y));
   c*=1.05+min(amp,1.)*.4;c=c/(1.+max(max(c.r,max(c.g,c.b))-.8,0.)*.6);

@@ -200,5 +200,6 @@ for s in SONGS:
 rows = ''.join(f"<url><loc>{URL}{path(s, l)}</loc><lastmod>{DATE}</lastmod>" + ''.join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{URL}{path(s, b)}"/>' for a, b in [*((x, x) for x in LANGS), ('x-default', 'en')]) + '</url>\n' for s in SONGS for l in LANGS)
 put('sitemap.xml', r'(<url><loc>[^<]*/songs/.*?</url>\n)*</urlset>', rows + '</urlset>')
 for l in LANGS:
-    links = ' '.join(f'<a href="{path(s, l)}"{mark(s, l)}>{s["name"]}</a>' for s in SONGS)
-    put((PRE[l] + '/index.html').lstrip('/'), r'<nav class="tales".*?</nav>', f'<nav class="tales" aria-label="{UI[l]["tales"]}"><b>{UI[l]["tales"]}</b>{links}</nav>')
+    rows = ''.join(f'<a href="{path(s, l)}"><b{mark(s, l)}>{s["name"]}</b><span>{s[l]["h"]}</span></a>' for s in SONGS)
+    faces = ''.join(f'<div class="face{" on" if s is SONGS[0] else ""}"><img class="v" src="{glow(s)}" alt=""><img class="c" src="/media/{s["cover"]}" alt="" loading="lazy" width="600" height="600"></div>' for s in SONGS)
+    put((PRE[l] + '/index.html').lstrip('/'), r'<nav class="tales".*?</nav>', f'<nav class="tales" aria-labelledby="tales"><h2 id="tales">{UI[l]["tales"]}</h2><div class="lp" aria-hidden="true"><div class="turn">{faces}</div><div class="shine"></div></div>{rows}</nav>')
