@@ -8,7 +8,7 @@ function draw(){g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);const step=3,n=
   for(const[k,c]of[[0,'#3a2cff'],[1,'#9a3dff'],[2,'#dccbff']]){g.fillStyle=c;for(let x=-1;x<=n;x++){const v=wave[((a+x-(n>>1))%LEN+LEN)%LEN][k]*h;g.fillRect((x-f)*step,m-v,step-1,v*2)}}
   g.fillStyle='#ffffff73';for(let x=-1;x<=n;x++)if((((a+x-(n>>1))%BEAT)+BEAT)%BEAT===0){g.fillRect((x-f)*step,0,2,6);g.fillRect((x-f)*step,H-6,2,6)}
   g.fillStyle='#fff';g.fillRect((n>>1)*step-1,0,3,H)}
-function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;const on=root.classList.contains('on');pos+=(push+(on?BEAT*2.1:0))*dt;push*=Math.exp(-4*dt);if(Math.abs(push)<3)push=0;draw();
+function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;const on=root.matches('.on,.pre');pos+=(push+(on?BEAT*2.1:0))*dt;push*=Math.exp(-4*dt);if(Math.abs(push)<3)push=0;draw();
   if(vis&&!calm&&(on||push))requestAnimationFrame(tick);else run=false}
 const go=()=>{if(run||!vis)return;if(calm)return draw();run=true;last=performance.now();requestAnimationFrame(tick)};
 addEventListener('track',e=>{wave=make(e.detail.i);push=Math.sign(e.detail.d||1)*900;calm?draw():go()});

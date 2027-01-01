@@ -18,7 +18,7 @@ async function play(){
 }
 const pause=()=>{state(false);ac?.suspend()};
 $('play').onclick=async()=>{if(sound.on)pause();else if(await play())burst()};
-$('mini').onclick=()=>sound.on?pause():play();
+$('mini').onclick=()=>root.classList.contains('pre')?dispatchEvent(new Event('prestop')):sound.on?pause():play();
 $('cue').onclick=()=>{pause();src?.stop();src=null};
 
 const chans=[...document.querySelectorAll('.mix a')],rest=[.34,.5,.42,.38,.27,.3,.46,.24],band=[[1,3],[3,6],[6,11],[11,19],[19,31],[31,50],[50,80],[80,120]];
