@@ -9,13 +9,13 @@ DATE = '2027-01-01'  # last change of the texts
 LANGS = ['en', 'ru', 'de']  # order of the switch at the top
 PRE = {'en': '', 'ru': '/ru', 'de': '/de'}
 UI = {
- 'en': dict(name='English', loc='en_US', home='home', watch='Watch the video', get='Get the song', shops='Listen and buy', prev='30 second preview', play='Play preview', stop='Stop preview', more='More songs', all='All singles', singles='/#music',
+ 'en': dict(name='English', loc='en_US', home='home', watch='Watch the video', get='Get the song', shops='Listen and buy', prev='30 second preview', play='Play preview', stop='Stop preview', more='More singles', all='All singles', singles='/#music',
    title='{} by Sasha Dith | Video, song, story', cover='Cover of {}', scene='Scene from the video {}', clip='official video', tales='The stories behind the songs',
    bh='Booking and press', bp='Booking, business, collaborations and press: your message goes straight to the office.', bb='Write a message', follow='Follow', cookie='Cookie settings'),
- 'ru': dict(name='Русский', loc='ru_RU', home='на главную', watch='Смотреть клип', get='Слушать', shops='Слушать сингл', prev='Фрагмент 30 секунд', play='Включить фрагмент', stop='Остановить фрагмент', more='Другие треки', all='Все синглы', singles='/ru/#singles',
+ 'ru': dict(name='Русский', loc='ru_RU', home='на главную', watch='Смотреть клип', get='Слушать', shops='Слушать сингл', prev='Фрагмент 30 секунд', play='Включить фрагмент', stop='Остановить фрагмент', more='Другие синглы', all='Все синглы', singles='/ru/#singles',
    title='{}, Sasha Dith | Клип, песня, история', cover='Обложка: {}', scene='Кадр из клипа {}', clip='официальный клип', tales='Истории песен',
    bh='Букинг и пресса', bp='Запросы по букингу, бизнесу, сотрудничеству и прессе приходят прямо в офис.', bb='Написать сообщение', follow='Соцсети', cookie='Настройки cookie'),
- 'de': dict(name='Deutsch', loc='de_DE', home='zur Startseite', watch='Video ansehen', get='Song anhören', shops='Anhören und kaufen', prev='30 Sekunden Hörprobe', play='Hörprobe abspielen', stop='Hörprobe stoppen', more='Weitere Songs', all='Alle Singles', singles='/de/#singles',
+ 'de': dict(name='Deutsch', loc='de_DE', home='zur Startseite', watch='Video ansehen', get='Song anhören', shops='Anhören und kaufen', prev='30 Sekunden Hörprobe', play='Hörprobe abspielen', stop='Hörprobe stoppen', more='Weitere Singles', all='Alle Singles', singles='/de/#singles',
    title='{} von Sasha Dith | Video, Song, Story', cover='Cover von {}', scene='Szene aus dem Video {}', clip='offizielles Video', tales='Die Geschichten der Songs',
    bh='Booking und Presse', bp='Anfragen für Booking, Business, Kooperationen und Presse gehen direkt an das Büro.', bb='Nachricht schreiben', follow='Folgen', cookie='Cookie-Einstellungen'),
 }
