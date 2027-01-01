@@ -75,10 +75,12 @@ const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,cam));
 const bloom=new UnrealBloomPass(new T.Vector2(256,256),.55,.7,.62);comp.addPass(bloom);comp.addPass(new OutputPass());
 
 // The logo stands above the main screen and the PLAY and CUE keys below it: far and off put the screen exactly between them
-let W=0,H=0,far=16,off=0;const LOOK=phone?-1:-.45,HALF=Math.tan(cam.fov*Math.PI/360),logo=document.querySelector('.front h1'),keys=document.querySelector('.cdj');
+let W=0,H=0,far=16,off=0,lift=0;const LOOK=phone?-1:-.45,HALF=Math.tan(cam.fov*Math.PI/360),logo=document.querySelector('.front h1'),keys=document.querySelector('.cdj');
 function fitScreen(){const f=logo.parentElement.offsetTop,a=f+logo.offsetTop+logo.offsetHeight+10,b=f+keys.offsetTop-22,[,,,w,h]=plan[0];
   far=Math.max(h*H/(2*HALF*Math.max(120,b-a)),w*H/(2*HALF*W*(phone?.88:.7)));
-  cam.clearViewOffset();cam.position.set(0,-.8,far);cam.lookAt(0,LOOK,0);cam.updateMatrixWorld();off=(a+b)/2-(1-new T.Vector3(0,.1,0).project(cam).y)/2*H}
+  cam.clearViewOffset();cam.position.set(0,-.8,far);cam.lookAt(0,LOOK,0);cam.updateMatrixWorld();const at=y=>(1-new T.Vector3(0,y,0).project(cam).y)/2*H;off=(a+b)/2-at(.1);
+  // On phones the main screen stands right above the keys; the towers and the beams keep their height
+  if(phone){const o=b+13-at(.1-h/2);lift=Math.max(0,(o-off)/(at(0)-at(1)));off=o}}
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return;W=w;H=h;R.setSize(w,h,false);comp.setPixelRatio(R.getPixelRatio());comp.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();fitScreen()}
 let mx=0,my=0,cx=0,cy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 
@@ -105,13 +107,13 @@ function frame(now){
     if(on){const[a,b]=bands[i];let q=0;for(let k=a;k<b;k++)q+=bins[k];v=Math.pow(q/(b-a)/255,2.4)*1.15}
     s.e+=(v-s.e)*(v>s.e?.5:.1);if(!i)lead=s.e;
     const f=i?0:ease(cl((p-.35)/.3));
-    s.a.position.y=s.y+(i?(s.e-.25)*1.5:0);s.a.position.z=s.z+(i?s.e*.6:0);
+    s.a.position.y=s.y+(i?(s.e-.25)*1.5+lift:0);s.a.position.z=s.z+(i?s.e*.6:0);
     s.b.position.set(s.a.position.x,2*FLOOR-s.a.position.y,s.a.position.z);
     for(const m of[s.a.material.uniforms,s.b.material.uniforms]){m.map.value=s.o.tex;m.vid.value=s.o.vid?1:0;m.amp.value=s.e*(1-f*.6);m.time.value=t;m.fill.value=f}
   });
   kick+=(lead-kick)*.35;slow+=(lead-slow)*.03;const hit=cl((kick-slow)*3);
   beamM.uniforms.amp.value=on?kick*.8:.12;pm.uniforms.time.value=t;pm.uniforms.amp.value=hit*2;
-  for(let i=0;i<NB;i++){const x=(i/(NB-1)-.5)*24;D.position.set(x,8.2,-2.5-Math.abs(x)*.05);D.rotation.set(-.12+.18*Math.sin(t*.5+i),0,.55*Math.sin(t*.42+i*1.3)+x*.012);D.updateMatrix();beams.setMatrixAt(i,D.matrix)}
+  for(let i=0;i<NB;i++){const x=(i/(NB-1)-.5)*24;D.position.set(x,phone?10+lift:8.2,-2.5-Math.abs(x)*.05);D.rotation.set(-.12+.18*Math.sin(t*.5+i),0,.55*Math.sin(t*.42+i*1.3)+x*.012);D.updateMatrix();beams.setMatrixAt(i,D.matrix)}
   beams.instanceMatrix.needsUpdate=true;
   // Camera: drift, then fly into the main screen while scrolling
   cx+=(mx-cx)*.05;cy+=(my-cy)*.05;
