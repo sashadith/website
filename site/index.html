@@ -127,7 +127,7 @@ input:focus,textarea:focus{outline:3px solid #120809;outline-offset:2px}
 /* Social footer: mixer channels, the LED meters follow the music */
 footer{background:#080607;position:relative;z-index:2;padding:7vh var(--pad) 26px}
 .mix{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
-.mix a{--v:.2;position:relative;height:min(36.4vh,301px);overflow:hidden;background:linear-gradient(#1d1819,#100c0d);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:18px clamp(8px,1vw,16px)}
+.mix a{--v:.2;position:relative;height:308px;height:calc(round(up,min(36.4vh,301px) - 9px,13px) + 9px);overflow:hidden;background:linear-gradient(#1d1819,#100c0d);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:18px clamp(8px,1vw,16px)}
 .mix i{position:absolute;inset:0;background:linear-gradient(0deg,#8d1022,var(--red) 45%,#ff7a2b 74%,#ffe27a);clip-path:inset(calc((1 - var(--v))*100%) 0 0);-webkit-mask:repeating-linear-gradient(0deg,#000 0 9px,#0000 9px 13px);mask:repeating-linear-gradient(0deg,#000 0 9px,#0000 9px 13px);transition:clip-path .55s var(--out)}
 .on .mix i{transition-duration:.09s}.mix a:is(:hover,:focus-visible){--v:1!important}
 .mix svg{position:relative;transform-origin:0 100%;width:clamp(28px,3vw,44px);height:clamp(28px,3vw,44px);fill:#fff;transition:transform .4s var(--out)}.mix a:hover svg{transform:scale(1.3)}
@@ -145,7 +145,7 @@ footer{background:#080607;position:relative;z-index:2;padding:7vh var(--pad) 26p
  form{grid-template-columns:1fr}label:nth-of-type(3){grid-column:auto}
  .mix svg{transform-origin:50% 50%}.mix a:hover svg{transform:scale(1.2)}.copy{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;font-size:min(13px,2.95vw)}.copy.copy :is(a,button){margin-left:0}
  .bio .keys{flex-wrap:nowrap;gap:clamp(8px,3.2vw,16px)}.bio .key{font-size:min(30px,7vw);min-height:50px;padding:3px min(22px,5vw) 0 min(13px,3.2vw)}
- .mix{gap:5px}.mix a{height:189px;padding:12px 0;align-items:center}.mix svg{width:24px;height:24px}.mix span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .mix{gap:5px}.mix a{height:191px;padding:12px 0;align-items:center}.mix svg{width:24px;height:24px}.mix span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media(prefers-reduced-motion:no-preference){
  h1 .a,.logo .a{animation:run 5s linear infinite,neon 6.5s steps(1) infinite}h1 .w,.logo .w{animation:sweep 5.5s cubic-bezier(.5,0,.3,1) infinite}
