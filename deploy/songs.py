@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Writes the song pages (English, Russian, German), their sitemap entries and the links to them
 on the three artist pages. Run: python3 deploy/songs.py"""
-import json, pathlib, re
+import base64, io, json, pathlib, re
+from PIL import Image, ImageEnhance, ImageFilter
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'site'
 URL, APPLE = 'https://sashadith.com', 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview'
 DATE = '2027-01-01'  # last change of the texts
@@ -11,7 +12,7 @@ UI = {
  'en': dict(name='English', loc='en_US', home='home', watch='Watch the video', get='Get the song', shops='Listen and buy', prev='30 second preview', play='Play preview', stop='Stop preview', more='More songs', all='All singles', singles='/#music',
    title='{} by Sasha Dith | Video, song, story', cover='Cover of {}', scene='Scene from the video {}', clip='official video', tales='The stories behind the songs',
    bh='Booking and press', bp='Booking, business, collaborations and press: your message goes straight to the office.', bb='Write a message', follow='Follow', cookie='Cookie settings'),
- 'ru': dict(name='Русский', loc='ru_RU', home='на главную', watch='Смотреть клип', get='Слушать', shops='Слушать и купить', prev='Фрагмент 30 секунд', play='Включить фрагмент', stop='Остановить фрагмент', more='Другие песни', all='Все синглы', singles='/ru/#singles',
+ 'ru': dict(name='Русский', loc='ru_RU', home='на главную', watch='Смотреть клип', get='Слушать', shops='Слушать сингл', prev='Фрагмент 30 секунд', play='Включить фрагмент', stop='Остановить фрагмент', more='Другие песни', all='Все синглы', singles='/ru/#singles',
    title='{}, Sasha Dith | Клип, песня, история', cover='Обложка: {}', scene='Кадр из клипа {}', clip='официальный клип', tales='Истории песен',
    bh='Букинг и пресса', bp='Запросы по букингу, бизнесу, сотрудничеству и прессе приходят прямо в офис.', bb='Написать сообщение', follow='Соцсети', cookie='Настройки cookie'),
  'de': dict(name='Deutsch', loc='de_DE', home='zur Startseite', watch='Video ansehen', get='Song anhören', shops='Anhören und kaufen', prev='30 Sekunden Hörprobe', play='Hörprobe abspielen', stop='Hörprobe stoppen', more='Weitere Songs', all='Alle Singles', singles='/de/#singles',
@@ -145,6 +146,13 @@ FOOT = re.search(r'<footer>.*?</footer>', (ROOT/'de/index.html').read_text(), re
 def shops(s, l):
     return [(k, SHOPS[k][0], SHOPS[k][2].format(s['shops'].get(f'{SHOPS[k][1]}_{l}', s['shops'][SHOPS[k][1]]))) for k in (RU_FIRST if l == 'ru' else SHOPS) if SHOPS[k][1] in s['shops']]
 
+def glow(s):
+    """The cover as a small, strongly blurred picture: the light behind the artwork and the text."""
+    im = Image.open(ROOT/'media'/s['cover']).convert('RGB').resize((96, 96), Image.LANCZOS).filter(ImageFilter.GaussianBlur(9))
+    im = ImageEnhance.Color(im).enhance(1.5); top = max(hi for _, hi in im.getextrema())
+    im = im.point(lambda v: min(255, int(v * 215 / top))); b = io.BytesIO(); im.save(b, 'WEBP', quality=82)
+    return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
+
 def page(s, l):
     u, t, url = UI[l], s[l], URL + path(s, l)
     full = s['name'] + (f" ({s['latin']})" if s['latin'] and l != 'ru' else '')
@@ -173,7 +181,7 @@ def page(s, l):
 <main><section class="hero{' long' if s['long'] else ''}"><div class="clip" style="--at:{s['at']}"><img src="/media/{s['still']}" alt="" fetchpriority="high"><video src="/media/{s['clip']}" poster="/media/{s['still']}" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
 <h1{mark(s, l)}>{s['name']}</h1><p class="role">{esc(t['role'])}</p>
 <div class="keys"><a target="_blank" rel="noopener" class="key lit" href="https://www.youtube.com/watch?v={s['yt']}"><span>{u['watch']}</span></a><a target="_blank" rel="noopener" class="key" href="https://band.link/{s['buy']}"><span>{u['get']}</span></a></div></section>
-<section class="story"><div class="disc"><img src="/media/{s['cover']}" alt="{esc(u['cover'].format(full))}" width="600" height="600"><div class="deck"><button id="pv" type="button" aria-label="{u['play']}" data-stop="{u['stop']}" data-g="{s['g']}" data-p="{APPLE}{s['p']}"><i></i><i></i></button><div class="tx"><span>{u['prev']}</span><div class="bar"></div></div></div></div>
+<section class="story"><div class="glow" aria-hidden="true"><img src="{glow(s)}" alt=""></div><div class="disc"><img src="/media/{s['cover']}" alt="{esc(u['cover'].format(full))}" width="600" height="600"><div class="deck"><button id="pv" type="button" aria-label="{u['play']}" data-stop="{u['stop']}" data-g="{s['g']}" data-p="{APPLE}{s['p']}"><i></i><i></i></button><div class="tx"><span>{u['prev']}</span><div class="bar"></div></div></div></div>
 <div class="words"><h2>{t['h']}</h2>{''.join(f'<p>{x}</p>' for x in t['text'])}<p class="by">{t['by']}</p>
 <nav class="shops" aria-labelledby="shops"><h3 id="shops">{u['shops']}</h3>{buy}</nav></div></section>
 {marks}<section class="more"><h2>{u['more']}</h2><ul>{more}</ul><div class="keys"><a class="key" href="{u['singles']}"><span>{u['all']}</span></a></div></section>
