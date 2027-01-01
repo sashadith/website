@@ -11,7 +11,7 @@ const R=new T.WebGLRenderer({canvas:cv,antialias:!phone,powerPreference:'high-pe
 R.setPixelRatio(Math.min(devicePixelRatio,phone?1.5:1.75));
 const S=new T.Scene();S.background=new T.Color('#050406');S.fog=new T.FogExp2('#050406',.035);
 const cam=new T.PerspectiveCamera(42,1,.1,90);
-const FLOOR=-2.72;
+const FLOOR=phone?-2.12:-2.72; // on phones right below the main screen, so its reflection starts there
 
 // Screens: a landscape main screen with portrait LED towers curving around it
 // iPhones only keep a clip running that is part of the page, so the clips sit in the hero in a barely visible corner
