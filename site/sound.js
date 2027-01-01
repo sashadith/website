@@ -1,19 +1,25 @@
 // Transport (PLAY / CUE as on a CDJ), spectrum for the stage and the footer meters, confetti
-const $=i=>document.getElementById(i),au=$('au'),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const sound={on:false,bins:null,read(){if(an)an.getByteFrequencyData(sound.bins)}};
-let ac,an;
+// The loop is exactly 46.08 s (96 beats at 125 BPM). The file carries .2 s of its own end in front and .2 s of its start behind,
+// so a window of that length is seamless wherever a browser puts the MP3 delay. An <audio loop> always leaves a gap.
+const IN=.2,LEN=46.08;let ac,an,src,song;
+const load=()=>song??=fetch('media/loop.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).catch(e=>{song=null;throw e});
+if(!navigator.connection?.saveData)addEventListener('load',()=>setTimeout(()=>load().catch(()=>{}),1500));
 function state(on){sound.on=on;root.classList.toggle('on',on);$('play').setAttribute('aria-pressed',on);for(const b of['play','mini'])$(b).setAttribute('aria-label',on?'Pause music':'Play music');if(on)requestAnimationFrame(meters);else chans.forEach((c,i)=>c.style.setProperty('--v',rest[i]))}
 async function play(){
-  try{if(!ac){ac=new AudioContext();an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.5;sound.bins=new Uint8Array(an.frequencyBinCount);ac.createMediaElementSource(au).connect(an);an.connect(ac.destination)}
-    await ac.resume();await au.play();$('msg').textContent='';state(true);return true}
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'; // iPhone: play even with the ring switch on silent
+    if(!ac){ac=new AudioContext();an=ac.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.5;sound.bins=new Uint8Array(an.frequencyBinCount);an.connect(ac.destination);
+      ac.onstatechange=()=>{if(ac.state!='running'&&sound.on)state(false)}}
+    await ac.resume();
+    if(!src){const buffer=await ac.decodeAudioData((await load()).slice(0));if(!src){src=new AudioBufferSourceNode(ac,{buffer,loop:true,loopStart:IN,loopEnd:IN+LEN});src.connect(an);src.start(0,IN)}}
+    $('msg').textContent='';state(true);return true}
   catch{$('msg').textContent='Sound is not available here.';return false}
 }
-const pause=()=>{au.pause();state(false)};
+const pause=()=>{state(false);ac?.suspend()};
 $('play').onclick=async()=>{if(sound.on)pause();else if(await play())burst()};
 $('mini').onclick=()=>sound.on?pause():play();
-// keep the buttons right when the music is stopped with a media key
-au.onpause=()=>{if(sound.on)state(false)};au.onplay=()=>{if(ac&&!sound.on)state(true)};
-$('cue').onclick=()=>{pause();au.currentTime=0};
+$('cue').onclick=()=>{pause();src?.stop();src=null};
 
 const chans=[...document.querySelectorAll('.mix a')],rest=[.34,.5,.42,.38,.27,.3,.46,.24],band=[[1,3],[3,6],[6,11],[11,19],[19,31],[31,50],[50,80],[80,120]];
 chans.forEach((c,i)=>c.style.setProperty('--v',rest[i]));

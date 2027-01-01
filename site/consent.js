@@ -32,6 +32,6 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-consent]'))ask(
 const c=read(),hero=document.querySelector('.hero');
 // On phones the box would cover CUE and PLAY, so there it waits until the hero is scrolled away
 if(c==='yes')start();else if(c!=='no'){
- if(hero&&innerWidth<=760){const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting){o.disconnect();if(!read())ask()}});o.observe(hero)}
+ if(hero&&innerWidth<=1100){const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting){o.disconnect();if(!read())ask()}});o.observe(hero)}
  else ask()}
 })();
