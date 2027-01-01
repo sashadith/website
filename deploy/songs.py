@@ -160,7 +160,7 @@ def page(s, l):
     if len(title) > 66: title = title.split(' |')[0]
     song = {'@id': f"{URL}{path(s, 'en')}#song"}
     graph = [
-     {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': t['desc'], 'inLanguage': l, 'dateModified': DATE, 'isPartOf': {'@id': f'{URL}/#website'}, 'mainEntity': song},
+     {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': t['desc'], 'inLanguage': l, 'dateModified': DATE + 'T12:00:00+02:00', 'isPartOf': {'@id': f'{URL}/#website'}, 'mainEntity': song},
      {'@type': 'MusicRecording', **song, 'name': s['name'], **({'alternateName': s['latin']} if s['latin'] else {}), 'datePublished': s['year'], 'image': cov, 'byArtist': {'@type': ['Person', 'MusicGroup'], **me, 'name': 'Sasha Dith', 'url': f'{URL}/'}, 'url': url, 'sameAs': [f"https://band.link/{s['buy']}", f"https://www.youtube.com/watch?v={s['yt']}", *(a for k, _, a in shops(s, l) if k != 'itunes')]},
      {'@type': 'VideoObject', 'name': f"Sasha Dith, {s['name']} ({u['clip']})", 'description': t['text'][0], 'thumbnailUrl': f"{URL}/media/{s['still']}", 'uploadDate': s['up'], 'duration': f"PT{s['sec']//60}M{s['sec']%60}S", 'embedUrl': f"https://www.youtube.com/embed/{s['yt']}", 'about': song, 'creator': me},
      {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Sasha Dith', 'item': f'{URL}{PRE[l]}/'}, {'@type': 'ListItem', 'position': 2, 'name': full, 'item': url}]}]
