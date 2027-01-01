@@ -6,16 +6,19 @@ body{--g:255 30 58}
 .hero h1{font-size:clamp(68px,11.5vw,196px);line-height:.9;max-width:9ch;text-shadow:0 4px 40px rgb(5 4 6/.6);padding-right:.1em}.hero.long h1{font-size:clamp(56px,8.4vw,144px);max-width:11ch}
 .hero .role{margin:.35em 0 .9em}.hero .keys{margin-left:-8px}
 .story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,104px);align-items:start;padding-top:10vh}
-.disc{position:relative;max-width:520px;margin:0}.disc img{width:100%;height:auto;border-radius:6px}
-.deck{display:flex;align-items:center;gap:24px;margin-top:22px}.tx{flex:1;color:var(--dim);font-size:16px}.bar{margin-top:8px;height:5px;background:var(--red);transform:scaleX(0);transform-origin:0 0}
+.disc{position:relative;max-width:520px;margin:0}.disc img{width:100%;height:auto;border-radius:6px;-webkit-box-reflect:below 8px linear-gradient(#0000 66%,#0007)}
+.deck{position:relative;display:flex;align-items:center;gap:24px;margin-top:calc(8px + 24%)}.tx{flex:1;color:var(--dim);font-size:16px}.bar{margin-top:8px;height:5px;background:var(--red);transform:scaleX(0);transform-origin:0 0}
 #pv{--c:36 230 96;flex:none;margin:6px;width:72px;height:72px;border:0;border-radius:50%;cursor:pointer;display:flex;gap:7px;align-items:center;justify-content:center;background:radial-gradient(circle at 42% 32%,#322c2d,#1d191a 48%,#0f0c0d 80%);box-shadow:0 0 0 3px #0a0808,0 0 0 6px rgb(var(--c)/.4),0 0 14px rgb(var(--c)/.2);transition:box-shadow .2s,transform .1s}
 #pv:active{transform:scale(.95)}#pv:is(:hover,.on){box-shadow:0 0 0 3px #0a0808,0 0 0 6px rgb(var(--c)),0 0 26px rgb(var(--c)/.6)}
 #pv i{width:0;height:0;border:solid transparent;border-width:13px 0 13px 21px;border-left-color:var(--ink);margin-left:6px}#pv i+i{display:none}#pv.on i{width:7px;height:22px;border:0;margin:0;background:var(--ink)}#pv.on i+i{display:block}
 .words h2{font-size:clamp(44px,5.2vw,84px)}.words p{max-width:62ch;margin:0 0 1.1em;font-size:clamp(17px,1.35vw,20px);text-wrap:pretty}.words .by{color:var(--dim);font-size:16px}
+.shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:40px}.shops h3{grid-column:1/-1;margin:0 0 6px;font:italic 900 34px/1 var(--big);text-transform:uppercase}
+.shops a{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;min-height:60px;padding:0 18px;border-radius:6px;background:linear-gradient(#1d1819,#100c0d);text-decoration:none;font:italic 900 26px/1 var(--big);text-transform:uppercase;white-space:nowrap}.shops svg{flex:none;width:26px;height:26px;fill:currentColor}
+.shops a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red);transform:scaleX(0);transform-origin:0 0;transition:transform .35s var(--out)}.shops a:is(:hover,:focus-visible)::before{transform:none}.shops a:active{transform:scale(.98)}
 .marks{display:flex;flex-wrap:wrap;gap:34px clamp(36px,5vw,90px);align-items:flex-end;padding-top:2vh}.marks dd{white-space:nowrap}.marks dt{order:2;color:var(--dim);font-size:16px;line-height:1.45}
 .marks dd{margin:0 0 6px;font:italic 900 clamp(64px,7.6vw,126px)/.86 var(--big);text-transform:uppercase;color:var(--ink)}.marks div{display:flex;flex-direction:column}.marks div>dd{order:1}.marks div:first-child dd{font-size:clamp(88px,10vw,168px);color:#ff3a4c}
 .more ul{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:14px}.more .m{overflow:hidden;border-radius:6px;height:clamp(200px,24vw,380px)}.more li img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 12%)}.more li span{font-size:clamp(28px,2.6vw,40px)}
 .more .keys{margin:34px 0 0 -8px}
 @media(max-width:760px){.hero{min-height:min(100svh,780px);padding-top:110px}.clip{width:100%;bottom:22%}.clip::after{background:linear-gradient(rgb(5 4 6/.5),rgb(5 4 6/0) 26%,rgb(5 4 6/0) 46%,var(--bg))}
 .hero .keys{flex-wrap:nowrap;gap:8px}.hero .key{font-size:min(28px,7vw);padding:3px 22px 0 14px}
-.story{grid-template-columns:1fr;gap:26px;padding-top:6vh}.marks{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}.marks div+div dd{font-size:11.5vw}.marks div:first-child{grid-column:1/-1}.more ul{grid-template-columns:1fr 1fr}.more .m{height:34vw}}
+.story{grid-template-columns:1fr;gap:26px;padding-top:6vh}.shops{grid-template-columns:1fr 1fr}.shops a{padding:0 12px;gap:11px;font-size:min(23px,5.9vw)}.marks{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}.marks div+div dd{font-size:11.5vw}.marks div:first-child{grid-column:1/-1}.more ul{grid-template-columns:1fr 1fr}.more .m{height:34vw}}

@@ -8,19 +8,27 @@ DATE = '2027-01-01'  # last change of the texts
 LANGS = ['en', 'ru', 'de']  # order of the switch at the top
 PRE = {'en': '', 'ru': '/ru', 'de': '/de'}
 UI = {
- 'en': dict(name='English', loc='en_US', home='home', watch='Watch the video', get='Get the song', prev='30 second preview', play='Play preview', stop='Stop preview', more='More songs', all='All singles', singles='/#music',
+ 'en': dict(name='English', loc='en_US', home='home', watch='Watch the video', get='Get the song', shops='Listen and buy', prev='30 second preview', play='Play preview', stop='Stop preview', more='More songs', all='All singles', singles='/#music',
    title='{} by Sasha Dith | Video, song, story', cover='Cover of {}', scene='Scene from the video {}', clip='official video', tales='The stories behind the songs',
    bh='Booking and press', bp='Booking, business, collaborations and press: your message goes straight to the office.', bb='Write a message', follow='Follow', cookie='Cookie settings'),
- 'ru': dict(name='Русский', loc='ru_RU', home='на главную', watch='Смотреть клип', get='Слушать', prev='Фрагмент 30 секунд', play='Включить фрагмент', stop='Остановить фрагмент', more='Другие песни', all='Все синглы', singles='/ru/#singles',
+ 'ru': dict(name='Русский', loc='ru_RU', home='на главную', watch='Смотреть клип', get='Слушать', shops='Слушать и купить', prev='Фрагмент 30 секунд', play='Включить фрагмент', stop='Остановить фрагмент', more='Другие песни', all='Все синглы', singles='/ru/#singles',
    title='{}, Sasha Dith | Клип, песня, история', cover='Обложка: {}', scene='Кадр из клипа {}', clip='официальный клип', tales='Истории песен',
    bh='Букинг и пресса', bp='Запросы по букингу, бизнесу, сотрудничеству и прессе приходят прямо в офис.', bb='Написать сообщение', follow='Соцсети', cookie='Настройки cookie'),
- 'de': dict(name='Deutsch', loc='de_DE', home='zur Startseite', watch='Video ansehen', get='Song anhören', prev='30 Sekunden Hörprobe', play='Hörprobe abspielen', stop='Hörprobe stoppen', more='Weitere Songs', all='Alle Singles', singles='/de/#singles',
+ 'de': dict(name='Deutsch', loc='de_DE', home='zur Startseite', watch='Video ansehen', get='Song anhören', shops='Anhören und kaufen', prev='30 Sekunden Hörprobe', play='Hörprobe abspielen', stop='Hörprobe stoppen', more='Weitere Songs', all='Alle Singles', singles='/de/#singles',
    title='{} von Sasha Dith | Video, Song, Story', cover='Cover von {}', scene='Szene aus dem Video {}', clip='offizielles Video', tales='Die Geschichten der Songs',
    bh='Booking und Presse', bp='Anfragen für Booking, Business, Kooperationen und Presse gehen direkt an das Büro.', bb='Nachricht schreiben', follow='Folgen', cookie='Cookie-Einstellungen'),
 }
+# Shop: (name, key in a song's shops, address). Album ids come from his BandLink pages. KION Music has the Yandex ids.
+SHOPS = {
+ 'spotify': ('Spotify', 'spotify', 'https://open.spotify.com/album/{}'), 'apple': ('Apple Music', 'apple', 'https://music.apple.com/album/{}'),
+ 'itunes': ('iTunes', 'apple', 'https://music.apple.com/album/{}?app=itunes'), 'deezer': ('Deezer', 'deezer', 'https://www.deezer.com/album/{}'),
+ 'yandex': ('Yandex Music', 'yandex', 'https://music.yandex.ru/album/{}'), 'vk': ('VK Music', 'vk', 'https://music.vk.com/link/{}'),
+ 'kion': ('KION Music', 'yandex', 'https://music.mts.ru/album/{}'), 'zvuk': ('Zvuk', 'zvuk', 'https://zvuk.com/release/{}'),
+}
+RU_FIRST = ['yandex', 'vk', 'kion', 'zvuk', 'spotify', 'apple', 'itunes', 'deezer']
 SONGS = [
  dict(slug='ne-smogu-opyat-usnut', name='Не смогу опять уснуть', lang='ru', latin='Ne Smogu Opyat Usnut', year='2026', long=True,
-  yt='i38e1_hhlIM', up='2026-12-18T06:34:33-08:00', sec=191, buy='j1qI7', cover='r_usnut2.jpg', still='s-usnut.jpg', clip='s-usnut.mp4', at='60% 30%', g=.63,
+  yt='i38e1_hhlIM', up='2026-12-18T06:34:33-08:00', sec=191, buy='j1qI7', shops=dict(spotify='0OYrODRoV4PgUmk1cNRjE3', apple='6844044444', yandex='45383535', vk='tdDKO'), cover='r_usnut2.jpg', still='s-usnut.jpg', clip='s-usnut.mp4', at='60% 30%', g=.63,
   p='211/v4/c9/82/66/c9826677-4316-1abb-d3d5-8a498e0f7312/mzaf_5191291996662609504.plus.aac.p.m4a',
   en=dict(role='The new single, 2026', h='One night, one message',
    desc='Не смогу опять уснуть (Ne Smogu Opyat Usnut), the 2026 single by Sasha Dith: watch the video around a rooftop set in Dubai, hear the song and read its story.',
@@ -41,7 +49,7 @@ SONGS = [
     'Musik und Produktion stammen von Sasha Dith. Katrin singt den Song und spielt die Hauptrolle im Video, das am 18. Dezember 2026 erschienen ist.'],
    by='Musik und Produktion: Sasha Dith. Gesang: Katrin.', marks=[])),
  dict(slug='russian-girls', name='Russian Girls', lang='en', latin='', year='2005', long=False,
-  yt='0TQPPGl-W8c', up='2012-03-27T02:37:30-07:00', sec=196, buy='jbbyJ', cover='r_12.jpg', still='v1.jpg', clip='h1.mp4', at='50% 20%', g=.65,
+  yt='0TQPPGl-W8c', up='2012-03-27T02:37:30-07:00', sec=196, buy='jbbyJ', shops=dict(spotify='0f5EMjTvF0djc5gfvPRn0W', apple='1823883352', deezer='780779441', vk='vAP6V', zvuk='42311765'), cover='r_12.jpg', still='v1.jpg', clip='h1.mp4', at='50% 20%', g=.65,
   p='125/v4/7c/78/c6/7c78c636-994b-4be9-6e9f-5c217bc0bc53/mzaf_16267367523124155782.plus.aac.p.m4a',
   en=dict(role='The debut single, 2005', h='The single that changed everything',
    desc='Russian Girls by Sasha Dith, 2005: the official video, a preview of the song and the story of the remake that took a Soviet pop line around the world.',
@@ -65,7 +73,7 @@ SONGS = [
     'In der Türkei wollte der Kulturminister das Video wegen freizügiger Szenen verbieten, so erzählt es Sasha. Die Musiksender antworteten mit doppelter Rotation, und der Track lief in den Urlaubshotels im ganzen Land. Danach folgten Touren durch Europa, Asien und Amerika.'],
    by='Autoren: Sascha Dith und Vitaly Okorokov.', marks=[('40 Mio.+', 'Aufrufe auf YouTube'), ('Nr. 1', 'in Russland, Polen und der Türkei'), ('8 Wochen', 'in den schwedischen Singlecharts, 2007')])),
  dict(slug='i-love-dance', name='I Love Dance', lang='en', latin='', year='2010', long=False,
-  yt='RvhyRdgbC7s', up='2012-03-28T03:21:36-07:00', sec=199, buy='iQ0cW', cover='r_love2.jpg', still='v2.jpg', clip='h2.mp4', at='50% 20%', g=.71,
+  yt='RvhyRdgbC7s', up='2012-03-28T03:21:36-07:00', sec=199, buy='iQ0cW', shops=dict(spotify='4Euk6NQwHGSdbOGUIkSj3e', apple='1886089229', deezer='940748551', yandex='41171616', vk='Zk4w2', zvuk='50230072'), cover='r_love2.jpg', still='v2.jpg', clip='h2.mp4', at='50% 20%', g=.71,
   p='115/v4/39/4c/cd/394ccdcd-15d2-bdf8-f9a1-50593a10cf6a/mzaf_9259613149965948929.plus.aac.p.m4a',
   en=dict(role='Single, 2010', h='Three words that stuck',
    desc='I Love Dance by Sasha Dith: the official video, a preview of the song and how a radio hit from 2009 turned three slightly wrong words into a slogan.',
@@ -86,7 +94,7 @@ SONGS = [
     'Im Mai 2009 erreichte der Song Platz 19 der russischen Radiocharts von TopHit und blieb mindestens 25 Wochen auf der Liste. Auch bei Europa Plus stand er über ein halbes Jahr an der Spitze.'],
    by='Gesang: Janina.', marks=[('463.358', 'Radioeinsätze laut TopHit'), ('Nr. 19', 'der russischen Radiocharts, Mai 2009'), ('25 Wochen', 'oder länger in diesen Charts')])),
  dict(slug='ya-odna', name='Я одна', lang='ru', latin='Ya Odna', year='2010', long=False,
-  yt='cD1O7M5oKps', up='2012-06-21T11:30:09-07:00', sec=231, buy='PO7Jl', cover='r_odnasf.jpg', still='v3.jpg', clip='h3.mp4', at='60% 30%', g=.74,
+  yt='cD1O7M5oKps', up='2012-06-21T11:30:09-07:00', sec=231, buy='PO7Jl', shops=dict(spotify='2Zmh8zBWoXVimqrZbpm7wx', apple='494705345', deezer='508648261', yandex='398059', vk='eQXu'), cover='r_odnasf.jpg', still='v3.jpg', clip='h3.mp4', at='60% 30%', g=.74,
   p='221/v4/c1/fc/e2/c1fce26a-c18a-f486-72bb-3255050dffde/mzaf_1071420448163536103.plus.aac.p.m4a',
   en=dict(role='Blue Affair & Sasha Dith feat. Carlprit, 2010', h='A song that keeps coming back',
    desc='Я одна (Ya Odna) by Blue Affair & Sasha Dith feat. Carlprit: the official video, a preview of the song and the story of a hit that keeps coming back.',
@@ -107,7 +115,7 @@ SONGS = [
     'Noch Jahre später taucht der Song in den iTunes-Charts auf: Platz 10 in der Slowakei im August 2021, Platz 11 in Armenien im August 2026. 2024 veröffentlichte Sasha seine eigene neue Version, den Sasha First Remix.'],
    by='Gesang: Nadya. Rap: Carlprit.', marks=[('13 Mio.+', 'Aufrufe auf YouTube'), ('Nr. 10', 'bei iTunes in der Slowakei, 2021'), ('Nr. 11', 'bei iTunes in Armenien, 2026')])),
  dict(slug='ya-budu-s-toboy', name='Я буду с тобой', lang='ru', latin='Ya Budu S Toboy', year='2007', long=False,
-  yt='-WUdUHRnr7s', up='2012-03-28T11:48:14-07:00', sec=174, buy='bkHZF', cover='r_budu2.jpg', still='v4.jpg', clip='h4.mp4', at='70% 25%', g=.75,
+  yt='-WUdUHRnr7s', up='2012-03-28T11:48:14-07:00', sec=174, buy='bkHZF', shops=dict(spotify='61MBKXkpmwYsq3KPwCOYYo', apple='495470492', yandex='399713', vk='JjEPr'), cover='r_budu2.jpg', still='v4.jpg', clip='h4.mp4', at='70% 25%', g=.75,
   p='221/v4/15/fb/30/15fb307a-935f-d9f8-a2a2-269ad88519f0/mzaf_1104472940923924543.plus.aac.p.m4a',
   en=dict(role='Blue Affair & Sasha Dith, 2007', h='The first song with Blue Affair',
    desc='Я буду с тобой (Ya Budu S Toboy) by Blue Affair & Sasha Dith, 2007: the official video, a preview and the story of a love song that is still in the charts.',
@@ -133,6 +141,9 @@ path = lambda s, l: f"{PRE[l]}/songs/{s['slug']}/"
 mark = lambda s, l: f' lang="{s["lang"]}"' if s['lang'] != l else ''
 FOOT = re.search(r'<footer>.*?</footer>', (ROOT/'de/index.html').read_text(), re.S)[0]
 
+def shops(s, l):
+    return [(k, SHOPS[k][0], SHOPS[k][2].format(s['shops'][SHOPS[k][1]])) for k in (RU_FIRST if l == 'ru' else SHOPS) if SHOPS[k][1] in s['shops']]
+
 def page(s, l):
     u, t, url = UI[l], s[l], URL + path(s, l)
     full = s['name'] + (f" ({s['latin']})" if s['latin'] and l != 'ru' else '')
@@ -141,12 +152,13 @@ def page(s, l):
     song = {'@id': f"{URL}{path(s, 'en')}#song"}
     graph = [
      {'@type': 'WebPage', '@id': url, 'url': url, 'name': title, 'description': t['desc'], 'inLanguage': l, 'dateModified': DATE, 'isPartOf': {'@id': f'{URL}/#website'}, 'mainEntity': song},
-     {'@type': 'MusicRecording', **song, 'name': s['name'], **({'alternateName': s['latin']} if s['latin'] else {}), 'datePublished': s['year'], 'image': cov, 'byArtist': {'@type': ['Person', 'MusicGroup'], **me, 'name': 'Sasha Dith', 'url': f'{URL}/'}, 'url': url, 'sameAs': [f"https://band.link/{s['buy']}", f"https://www.youtube.com/watch?v={s['yt']}"]},
+     {'@type': 'MusicRecording', **song, 'name': s['name'], **({'alternateName': s['latin']} if s['latin'] else {}), 'datePublished': s['year'], 'image': cov, 'byArtist': {'@type': ['Person', 'MusicGroup'], **me, 'name': 'Sasha Dith', 'url': f'{URL}/'}, 'url': url, 'sameAs': [f"https://band.link/{s['buy']}", f"https://www.youtube.com/watch?v={s['yt']}", *(a for k, _, a in shops(s, l) if k != 'itunes')]},
      {'@type': 'VideoObject', 'name': f"Sasha Dith, {s['name']} ({u['clip']})", 'description': t['text'][0], 'thumbnailUrl': f"{URL}/media/{s['still']}", 'uploadDate': s['up'], 'duration': f"PT{s['sec']//60}M{s['sec']%60}S", 'embedUrl': f"https://www.youtube.com/embed/{s['yt']}", 'about': song, 'creator': me},
      {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Sasha Dith', 'item': f'{URL}{PRE[l]}/'}, {'@type': 'ListItem', 'position': 2, 'name': full, 'item': url}]}]
     alt = ''.join(f'<link rel="alternate" hreflang="{a}" href="{URL}{path(s, b)}">' for a, b in [*((x, x) for x in LANGS), ('x-default', 'en')])
     keys = ''.join(f'<a class="key{" lit" if x == l else ""}" href="{path(s, x)}" hreflang="{x}" lang="{x}"{" aria-current=page" if x == l else ""}><span>{UI[x]["name"]}</span></a>' for x in LANGS)
     marks = '<section><dl class="marks">' + ''.join(f'<div><dt>{b}</dt><dd>{a}</dd></div>' for a, b in t['marks']) + '</dl></section>\n' if t['marks'] else ''
+    buy = ''.join(f'<a target="_blank" rel="noopener" href="{a}"><svg aria-hidden="true"><use href="/media/shops.svg#{k}"/></svg><span>{n}</span></a>' for k, n, a in shops(s, l))
     more = ''.join(f'<li><a href="{path(o, l)}"><div class="m"><img src="/media/{o["still"]}" style="--at:{o["at"]}" alt="{u["scene"].format(o["name"])}" loading="lazy" width="960" height="540"></div><span{mark(o, l)}>{o["name"]}</span><small>{o["year"]}</small></a></li>' for o in SONGS if o is not s)
     foot = FOOT.replace('"Folgen"', f'"{u["follow"]}"').replace('Cookie-Einstellungen', u['cookie'])
     return f'''<!DOCTYPE html>
@@ -161,7 +173,8 @@ def page(s, l):
 <h1{mark(s, l)}>{s['name']}</h1><p class="role">{esc(t['role'])}</p>
 <div class="keys"><a target="_blank" rel="noopener" class="key lit" href="https://www.youtube.com/watch?v={s['yt']}"><span>{u['watch']}</span></a><a target="_blank" rel="noopener" class="key" href="https://band.link/{s['buy']}"><span>{u['get']}</span></a></div></section>
 <section class="story"><div class="disc"><img src="/media/{s['cover']}" alt="{esc(u['cover'].format(full))}" width="600" height="600"><div class="deck"><button id="pv" type="button" aria-label="{u['play']}" data-stop="{u['stop']}" data-g="{s['g']}" data-p="{APPLE}{s['p']}"><i></i><i></i></button><div class="tx"><span>{u['prev']}</span><div class="bar"></div></div></div></div>
-<div class="words"><h2>{t['h']}</h2>{''.join(f'<p>{x}</p>' for x in t['text'])}<p class="by">{t['by']}</p></div></section>
+<div class="words"><h2>{t['h']}</h2>{''.join(f'<p>{x}</p>' for x in t['text'])}<p class="by">{t['by']}</p>
+<nav class="shops" aria-labelledby="shops"><h3 id="shops">{u['shops']}</h3>{buy}</nav></div></section>
 {marks}<section class="more"><h2>{u['more']}</h2><ul>{more}</ul><div class="keys"><a class="key" href="{u['singles']}"><span>{u['all']}</span></a></div></section>
 <section class="red"><h2>{u['bh']}</h2><p>{u['bp']}</p><a class="go" href="/#booking">{u['bb']}</a></section></main>
 {foot}
