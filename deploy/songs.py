@@ -187,7 +187,7 @@ def page(s, l):
 {marks}<section class="more"><h2>{u['more']}</h2><ul>{more}</ul><div class="keys"><a class="key" href="{u['singles']}"><span>{u['all']}</span></a></div></section>
 <section class="red"><h2>{u['bh']}</h2><p>{u['bp']}</p><a class="go dk" href="/#booking"><span>{u['bb']}</span></a></section></main>
 {foot}
-<script src="/song.js" defer></script><script src="/glass.js" defer></script><script src="/consent.js" defer></script></body></html>
+<script src="/song.js" defer></script><script src="/glass.js" defer></script><script src="/legal.js" defer></script><script src="/consent.js" defer></script></body></html>
 '''
 
 def put(file, pattern, new, **kw):
