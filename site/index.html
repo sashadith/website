@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/sofia-sans-extra-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css">
 <script type="importmap">{"imports":{"three":"./vendor3/three.module.min.js","three/addons/postprocessing/":"./vendor3/pp/"}}</script>
 <style>
-/* Shapes: links and choices are slanted glass (buttons.css), transport keys are round CDJ rubber. */
+/* Shapes: links and choices are square panes of glass (buttons.css), transport keys are round CDJ rubber. */
 :root{--bg:#050406;--ink:#f6f2f1;--dim:#b9b1b2;--red:#d40019;--hot:#ff5a2b;--pad:clamp(18px,4vw,64px);--out:cubic-bezier(.16,1,.3,1);--k:0;--big:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:var(--bg)}
@@ -43,8 +43,8 @@ h1 b,h1 b::after,.logo b,.logo b::after{position:absolute;inset:0;-webkit-mask:v
 h1 .a,.logo .a{--m:url(media/logo_a.png);background:linear-gradient(100deg,#ec1c38,#ff2d7e 30%,#ff7a1f 55%,#ec1c38 80%);background-size:300% 100%;filter:brightness(calc(1 + var(--k)*.7))}
 h1 .w,.logo .w{--m:url(media/logo_w.png);background:linear-gradient(105deg,#fff 0 36%,#ffd34d 42%,#ff6a2b 47%,#ff2d7e 52%,#b44dff 57%,#fff 64% 100%);background-size:320% 100%;background-position:100% 0}
 .single{opacity:0}.single h2{max-width:7em}
-.single .badge{position:relative;isolation:isolate;width:max-content;margin:0 0 24px 4px;padding:.4em .9em;color:#12080a;white-space:nowrap;font:italic 900 clamp(17px,min(5vw,15px + 1.4vw),38px)/1.1 var(--big);text-transform:uppercase}
-.single .badge::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:5px;transform:skewX(-12deg);background:linear-gradient(165deg,#ffe96b,#ffd21f 46%,#f5bd00 54%,#ffdc45)}
+.single .badge{position:relative;isolation:isolate;width:max-content;margin:0 0 24px;padding:.4em .7em;color:#12080a;white-space:nowrap;font:italic 900 clamp(17px,min(5vw,15px + 1.4vw),38px)/1.1 var(--big);text-transform:uppercase}
+.single .badge::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(165deg,#ffe96b,#ffd21f 46%,#f5bd00 54%,#ffdc45)}
 .single .keys{margin-top:26px}
 /* the visible logo lives in the header; stage.js moves it from the place of the h1 into the corner */
 .live h1 b{visibility:hidden}html:not(.live) .logo{display:none}
@@ -120,7 +120,7 @@ input:focus,textarea:focus{outline:3px solid #120809;outline-offset:2px}
 .book h2{color:#fff}.for{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:0 .24em;font:italic 900 clamp(32px,4.2vw,76px)/1 var(--big);text-transform:uppercase}.for span:not(:last-child)::after{content:"\2022"/"";margin-left:.24em}
 @media(max-width:760px){.for{max-width:11.5em}.for span:nth-child(2)::after{content:none}}
 /* SEND closes the form like a last field: dark glass over the full width */
-.send.send{grid-column:1/-1;min-height:51px;margin:0;padding:0 16px;font-size:38px;justify-content:space-between}.send.send::before,.send.send::after,.send.send>span::before{transform:none;border-radius:0}
+.send.send{grid-column:1/-1;min-height:51px;margin:0;padding:0 16px;font-size:38px;justify-content:space-between}
 .send svg{fill:currentColor;width:28px;height:28px;flex:none;transition:transform .45s var(--out)}.send:hover svg{transform:translateX(8px)}
 #sent{color:#fff;grid-column:1/-1;min-height:1.6em;margin:0;font-weight:700}
 

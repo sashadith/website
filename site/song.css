@@ -3,7 +3,7 @@
 .clip{position:absolute;inset:0 0 0 auto;width:min(100%,82vw);z-index:-1}.clip :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 30%)}
 .clip::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),rgb(5 4 6/.72) 30%,rgb(5 4 6/0) 62%),linear-gradient(rgb(5 4 6/.55),rgb(5 4 6/0) 24%,rgb(5 4 6/0) 58%,var(--bg))}
 .hero h1{font-size:clamp(68px,11.5vw,196px);line-height:.9;max-width:9ch;text-shadow:0 4px 40px rgb(5 4 6/.6);padding-right:.1em}.hero.long h1{font-size:clamp(56px,8.4vw,144px);max-width:11ch}
-.hero .role{margin:.35em 0 .9em}.hero .keys{margin-left:6px}
+.hero .role{margin:.35em 0 .9em}
 .story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,104px);align-items:start;padding-top:10vh}
 .story{position:relative}main{position:relative;z-index:0}.glow{position:absolute;z-index:-1;inset:0 0 -34vh;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 20%,#000 58%,#0000);mask:linear-gradient(#0000,#000 20%,#000 58%,#0000)}
 .glow img{position:absolute;inset:-12%;width:124%;max-width:none;height:124%;object-fit:fill;opacity:.8;animation:drift 26s ease-in-out infinite alternate}.glow::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(5 4 6/.1),rgb(5 4 6/.5) 52%,rgb(5 4 6/.42))}
@@ -15,13 +15,13 @@
 #pv i{width:0;height:0;border:solid transparent;border-width:13px 0 13px 21px;border-left-color:var(--ink);margin-left:6px}#pv i+i{display:none}#pv.on i{width:7px;height:22px;border:0;margin:0;background:var(--ink)}#pv.on i+i{display:block}
 .words h2{font-size:clamp(44px,5.2vw,84px)}.words p{max-width:62ch;margin:0 0 1.1em;font-size:clamp(17px,1.35vw,20px);text-wrap:pretty}.words .by{color:var(--dim);font-size:16px}
 .shops{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:40px}.shops h3{grid-column:1/-1;margin:0 0 6px;font:italic 900 34px/1 var(--big);text-transform:uppercase}
-.shops a{--pane:linear-gradient(165deg,#ffffff38,#ffffff12 46%,#ffffff0a 54%,#ffffff24);justify-content:flex-start;gap:14px;min-height:60px;margin:0 6px;padding:0 20px;font-size:26px}.shops svg{flex:none;width:26px;height:26px;fill:currentColor}
+.shops a{--pane:linear-gradient(165deg,#ffffff38,#ffffff12 46%,#ffffff0a 54%,#ffffff24);justify-content:flex-start;gap:14px;min-height:60px;padding:0 20px;font-size:26px}.shops svg{flex:none;width:26px;height:26px;fill:currentColor}
 /* the light behind the tiles is soft already, so they need no blur of their own */
 .shops a::before{-webkit-backdrop-filter:none;backdrop-filter:none}.shops a:is(:hover,:focus-visible){--pane:linear-gradient(165deg,#ff6476f0,#d40019d9 46%,#b50016d9 54%,#ff3b51e0);--glow:#e8102c}
 .marks{display:flex;flex-wrap:wrap;gap:34px clamp(36px,5vw,90px);align-items:flex-end;padding-top:2vh}.marks dd{white-space:nowrap}.marks dt{order:2;color:var(--dim);font-size:16px;line-height:1.45}
 .marks dd{margin:0 0 6px;font:italic 900 clamp(64px,7.6vw,126px)/.86 var(--big);text-transform:uppercase;color:var(--ink)}.marks div{display:flex;flex-direction:column}.marks div>dd{order:1}.marks div:first-child dd{font-size:clamp(88px,10vw,168px);color:#ff3a4c}
 .more ul{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:14px}.more .m{overflow:hidden;border-radius:6px;height:clamp(200px,24vw,380px)}.more li img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 12%)}.more li span{font-size:clamp(28px,2.6vw,40px)}
-.more .keys{margin:34px 0 0 6px}
+.more .keys{margin:34px 0 0}
 @media(max-width:760px){.hero{min-height:min(100svh,780px);padding-top:110px}.clip{width:100%;bottom:22%}.clip::after{background:linear-gradient(rgb(5 4 6/.5),rgb(5 4 6/0) 26%,rgb(5 4 6/0) 46%,var(--bg))}
 .hero .keys{flex-wrap:nowrap;gap:8px}.hero .key{font-size:min(27px,6.6vw);padding:0 18px}
 .story{grid-template-columns:1fr;gap:26px;padding-top:6vh}.shops{grid-template-columns:1fr 1fr}.shops a{padding:0 12px;gap:10px;font-size:min(22px,5.6vw)}.marks{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}.marks div+div dd{font-size:11.5vw}.marks div:first-child{grid-column:1/-1}.more ul{grid-template-columns:1fr 1fr}.more .m{height:34vw}}

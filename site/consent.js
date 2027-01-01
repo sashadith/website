@@ -25,7 +25,7 @@ function ask(focus){
  y.onclick=()=>choose('yes');n.onclick=()=>choose('no');document.body.append(box);if(focus)y.focus()}
 const css=document.createElement('style');css.textContent=`.consent{box-sizing:border-box;position:fixed;z-index:20;right:104px;bottom:22px;width:min(390px,calc(100vw - 20px));padding:16px 18px 18px;border-radius:6px;background:#151112;color:#f6f2f1;box-shadow:inset 0 1px #ffffff2e,0 14px 44px #000c;font:400 15px/1.45 "Golos Text",Arial,sans-serif}
 .consent p{margin:0 0 12px}.consent a{color:inherit;white-space:nowrap}.consent div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.consent button{min-height:44px;margin:0 5px;padding:0 10px;font-size:26px}.consent button::before{-webkit-backdrop-filter:none;backdrop-filter:none}.consent :focus-visible{outline:3px solid #ff5a2b;outline-offset:3px}
+.consent button{min-height:44px;padding:0 10px;font-size:26px}.consent button::before{-webkit-backdrop-filter:none;backdrop-filter:none}.consent :focus-visible{outline:3px solid #ff5a2b;outline-offset:3px}
 @media(max-width:760px){.consent{right:10px;bottom:calc(84px + env(safe-area-inset-bottom));padding:12px 14px 14px;font-size:14px}}`;
 document.head.append(css);
 // The legal pages have no glass buttons of their own
