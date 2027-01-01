@@ -19,6 +19,7 @@ UI = {
    bh='Booking und Presse', bp='Anfragen für Booking, Business, Kooperationen und Presse gehen direkt an das Büro.', bb='Nachricht schreiben', follow='Folgen', cookie='Cookie-Einstellungen'),
 }
 # Shop: (name, key in a song's shops, address). Album ids come from his BandLink pages. KION Music has the Yandex ids.
+# apple_ru: Apple sells the I Love Dance single only in Russia and a few neighbours, the remix album everywhere else.
 SHOPS = {
  'spotify': ('Spotify', 'spotify', 'https://open.spotify.com/album/{}'), 'apple': ('Apple Music', 'apple', 'https://music.apple.com/album/{}'),
  'itunes': ('iTunes', 'apple', 'https://music.apple.com/album/{}?app=itunes'), 'deezer': ('Deezer', 'deezer', 'https://www.deezer.com/album/{}'),
@@ -73,7 +74,7 @@ SONGS = [
     'In der Türkei wollte der Kulturminister das Video wegen freizügiger Szenen verbieten, so erzählt es Sasha. Die Musiksender antworteten mit doppelter Rotation, und der Track lief in den Urlaubshotels im ganzen Land. Danach folgten Touren durch Europa, Asien und Amerika.'],
    by='Autoren: Sascha Dith und Vitaly Okorokov.', marks=[('40 Mio.+', 'Aufrufe auf YouTube'), ('Nr. 1', 'in Russland, Polen und der Türkei'), ('8 Wochen', 'in den schwedischen Singlecharts, 2007')])),
  dict(slug='i-love-dance', name='I Love Dance', lang='en', latin='', year='2010', long=False,
-  yt='RvhyRdgbC7s', up='2012-03-28T03:21:36-07:00', sec=199, buy='iQ0cW', shops=dict(spotify='4Euk6NQwHGSdbOGUIkSj3e', apple='1886089229', deezer='940748551', yandex='41171616', vk='Zk4w2', zvuk='50230072'), cover='r_love2.jpg', still='v2.jpg', clip='h2.mp4', at='50% 20%', g=.71,
+  yt='RvhyRdgbC7s', up='2012-03-28T03:21:36-07:00', sec=199, buy='iQ0cW', shops=dict(spotify='4Euk6NQwHGSdbOGUIkSj3e', apple='553420504', apple_ru='1886089229', deezer='940748551', yandex='41171616', vk='Zk4w2', zvuk='50230072'), cover='r_love2.jpg', still='v2.jpg', clip='h2.mp4', at='50% 20%', g=.71,
   p='115/v4/39/4c/cd/394ccdcd-15d2-bdf8-f9a1-50593a10cf6a/mzaf_9259613149965948929.plus.aac.p.m4a',
   en=dict(role='Single, 2010', h='Three words that stuck',
    desc='I Love Dance by Sasha Dith: the official video, a preview of the song and how a radio hit from 2009 turned three slightly wrong words into a slogan.',
@@ -142,7 +143,7 @@ mark = lambda s, l: f' lang="{s["lang"]}"' if s['lang'] != l else ''
 FOOT = re.search(r'<footer>.*?</footer>', (ROOT/'de/index.html').read_text(), re.S)[0]
 
 def shops(s, l):
-    return [(k, SHOPS[k][0], SHOPS[k][2].format(s['shops'][SHOPS[k][1]])) for k in (RU_FIRST if l == 'ru' else SHOPS) if SHOPS[k][1] in s['shops']]
+    return [(k, SHOPS[k][0], SHOPS[k][2].format(s['shops'].get(f'{SHOPS[k][1]}_{l}', s['shops'][SHOPS[k][1]]))) for k in (RU_FIRST if l == 'ru' else SHOPS) if SHOPS[k][1] in s['shops']]
 
 def page(s, l):
     u, t, url = UI[l], s[l], URL + path(s, l)
