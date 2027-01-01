@@ -1,4 +1,4 @@
-// Previews of the singles (30 s, streamed from Apple) and the vinyl spin. Both stay silent while the song from the hero is playing.
+// Previews of the singles (30 s, nearly all streamed from Apple) and the vinyl spin. Both stay silent while the song from the hero is playing.
 import {sound} from './sound.js';
 const root=document.documentElement,lcd=document.getElementById('lcd'),BASE='https://audio-ssl.itunes.apple.com/itunes-assets/',el=new Audio();el.crossOrigin='anonymous';el.preload='none';
 const files=['spin-fwd','spin-back'];let raw,ready,buf=[],ac,vol,spun,run=0,now=null;
@@ -17,7 +17,7 @@ export async function select(a,dir,toggle){
   if(sound.on)return;if(toggle&&now===a)return stop();
   boot();const n=++run;if(dir){if(buf.length)spin(dir);else ready.then(()=>{if(n===run&&!sound.on)spin(dir)})}const wait=dir?.5:0;vol.gain.cancelScheduledValues(0);vol.gain.value=0;
   const{p,g}=a.dataset;if(!p){now=null;el.pause();state(false);return}
-  now=a;el.src=BASE+p;
+  now=a;el.src=p.startsWith('media/')?p:BASE+p; // three singles are not at Apple and come from this server
   try{await el.play();if(n!==run)return;if(sound.on)return stop();state(true);fade(+g*.9,wait,.3)}
   catch{if(n===run){now=null;state(false)}}}
 el.onended=()=>{now=null;state(false)};
