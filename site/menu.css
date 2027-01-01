@@ -23,5 +23,8 @@ dialog.full::backdrop{background:none}
 @media(max-width:760px){
  header{padding-top:0;top:14px}.full .x{top:14px}.mb{font-size:36px}#booking{scroll-margin-top:26px}
  .full .bg>*{inset:0;width:100%;clip-path:none}.full .bg>.s{opacity:.5}.full nav span{font-size:min(15vh,25vw)}
- #mini{right:auto;bottom:auto;left:calc(var(--pad) + 104px);top:20px;width:46px;height:46px}
+ /* Bottom left while scrolling; park.js sets it down in the red contact section, bottom right */
+ #mini{right:auto;left:calc(var(--pad) + 4px);bottom:calc(20px + env(safe-area-inset-bottom));width:46px;height:46px}
+ .book #mini{position:absolute;left:auto;right:calc(var(--pad) + 4px);bottom:20px}
+ #spot{position:absolute;right:calc(var(--pad) + 4px);bottom:20px;width:46px;height:46px;pointer-events:none}
 }

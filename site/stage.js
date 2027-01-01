@@ -41,7 +41,7 @@ void main(){
   gl_FragColor=vec4(c*edge,1.);
 }`;
 const plan=phone
- ?[['main',0,0,7.2,4.05,0],['t1',-2.7,1.4,2.3,4.1,.5],['t2',2.7,1.4,2.3,4.1,-.5],['t3',-4.7,3.2,2.3,4.1,.8],['t6',4.7,3.2,2.3,4.1,-.8]]
+ ?[['main',0,0,5.76,3.24,0],['t1',-2.75,-1,2.5,4.45,.5],['t2',2.75,-1,2.5,4.45,-.5],['t3',-4.7,3.2,2.3,4.1,.8],['t6',4.7,3.2,2.3,4.1,-.8]]
  :[['main',0,0,8.6,4.84,0],['t1',-6.15,1.15,2.9,5.15,.42],['t2',6.15,1.15,2.9,5.15,-.42],['t3',-8.9,3,2.9,5.15,.72],['t6',8.9,3,2.9,5.15,-.72],['t5',-10.9,5.7,2.9,5.15,1.02],['t4',10.9,5.7,2.9,5.15,-1.02]];
 const screens=plan.map(([n,x,z,w,h,ry],i)=>{
   const g=new T.PlaneGeometry(w,h,24,1),o=video(n);
@@ -77,7 +77,7 @@ const bloom=new UnrealBloomPass(new T.Vector2(256,256),.55,.7,.62);comp.addPass(
 // The logo stands above the main screen and the PLAY and CUE keys below it: far and off put the screen exactly between them
 let W=0,H=0,far=16,off=0;const LOOK=phone?-1:-.45,HALF=Math.tan(cam.fov*Math.PI/360),logo=document.querySelector('.front h1'),keys=document.querySelector('.cdj');
 function fitScreen(){const f=logo.parentElement.offsetTop,a=f+logo.offsetTop+logo.offsetHeight+10,b=f+keys.offsetTop-22,[,,,w,h]=plan[0];
-  far=Math.max(h*H/(2*HALF*Math.max(120,b-a)),w*H/(2*HALF*W*(phone?1.2:.7)));
+  far=Math.max(h*H/(2*HALF*Math.max(120,b-a)),w*H/(2*HALF*W*(phone?.88:.7)));
   cam.clearViewOffset();cam.position.set(0,-.8,far);cam.lookAt(0,LOOK,0);cam.updateMatrixWorld();off=(a+b)/2-(1-new T.Vector3(0,.1,0).project(cam).y)/2*H}
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return;W=w;H=h;R.setSize(w,h,false);comp.setPixelRatio(R.getPixelRatio());comp.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();fitScreen()}
 let mx=0,my=0,cx=0,cy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});

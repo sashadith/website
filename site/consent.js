@@ -26,7 +26,7 @@ function ask(focus){
 const css=document.createElement('style');css.textContent=`.consent{position:fixed;z-index:20;right:104px;bottom:22px;width:min(390px,calc(100vw - 20px));padding:16px 18px 18px;border-radius:6px;background:#151112;color:#f6f2f1;box-shadow:inset 0 1px #ffffff2e,0 14px 44px #000c;font:400 15px/1.45 "Golos Text",Arial,sans-serif}
 .consent p{margin:0 0 12px}.consent a{color:inherit;white-space:nowrap}.consent div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .consent button{border:0;border-radius:6px;min-height:44px;padding:4px 10px 2px;cursor:pointer;background:#f6f2f1;color:#120809;font:italic 900 27px/1 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase}.consent button:hover{background:#d40019;color:#fff}.consent :focus-visible{outline:3px solid #ff5a2b;outline-offset:3px}
-@media(max-width:760px){.consent{right:10px;bottom:10px;padding:12px 14px 14px;font-size:14px}}`;
+@media(max-width:760px){.consent{right:10px;bottom:calc(84px + env(safe-area-inset-bottom));padding:12px 14px 14px;font-size:14px}}`;
 document.head.append(css);
 document.addEventListener('click',e=>{if(e.target.closest('[data-consent]'))ask(true)});
 const c=read(),hero=document.querySelector('.hero');
