@@ -83,12 +83,12 @@ html:not(.live) .hero{height:auto}html:not(.live) .single{display:none}
 .ring a{flex:0 0 min(62vw,420px);scroll-snap-align:center;perspective:1100px}
 .ring img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;-webkit-box-reflect:below 10px linear-gradient(#0000 68%,#0005)}
 /* CDJ player: waveform display between two skip keys */
-.deck{position:relative;margin:calc(16px - min(62vw,420px)*.34) auto 0;width:max-content;max-width:calc(100% - 2*var(--pad));display:flex;gap:26px;align-items:center}
+.deck{position:relative;z-index:1;margin:calc(16px - min(62vw,420px)*.34) auto 0;width:max-content;max-width:calc(100% - 2*var(--pad));display:flex;gap:26px;align-items:center}
 .deck .skip{--c:255 255 255;width:42px;height:42px;flex:none;box-shadow:inset 0 1px 1px #ffffff26,inset 0 -3px 5px #000c,0 0 0 2px #0a0808,0 0 0 4px rgb(var(--c)/var(--on,.3)),0 0 calc(4px + 20px*var(--on,.3)) rgb(var(--c)/calc(var(--on,.3)*.9)),0 5px 10px #000}.deck .skip:hover{--on:.8}.deck .skip:active{--on:1}.skip svg{width:17px;fill:currentColor}
 .lcd{flex:0 1 474px;width:474px;background:#050409;border:7px solid #15121a;border-radius:10px;box-shadow:0 0 0 1px #ffffff2e,0 0 46px #6a35ff2e,0 14px 40px #000;overflow:hidden}
 #wave{width:100%;height:45px}
 #ttl{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-.under{display:flex;justify-content:center;margin-top:30px}
+.under{position:relative;z-index:1;width:max-content;margin-inline:auto!important;display:flex;justify-content:center;margin-top:30px}
 #all{--c:255 255 255;height:46px;padding:0 24px;border:0;border-radius:9px;cursor:pointer;color:var(--ink);font:700 13px/1 "Golos Text",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:radial-gradient(circle at 42% 20%,#322c2d,#1d191a 55%,#0f0c0d);box-shadow:inset 0 1px 1px #ffffff26,inset 0 -3px 5px #000c,0 0 0 2px #0a0808,0 0 0 4px rgb(var(--c)/var(--on,.3)),0 0 calc(4px + 20px*var(--on,.3)) rgb(var(--c)/calc(var(--on,.3)*.9)),0 5px 10px #000;transition:transform .1s,box-shadow .2s}#all:hover,#all[aria-pressed=true]{--on:.8}#all:active{--on:1;transform:translateY(2px) scale(.98)}
 .ring.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42vw,190px),1fr));gap:12px;padding:6vh var(--pad) 8vh;overflow:visible}
 .wall img{-webkit-box-reflect:unset;transition:transform .5s var(--out)}.wall a:hover img{transform:scale(1.05) rotate(-1.5deg)}
