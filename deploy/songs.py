@@ -51,7 +51,7 @@ SONGS = [
     'Musik und Produktion stammen von Sasha Dith. Katrin singt den Song und spielt die Hauptrolle im Video, das am 18. Dezember 2026 erschienen ist.'],
    by='Musik und Produktion: Sasha Dith. Gesang: Katrin.', marks=[])),
  dict(slug='russian-girls', name='Russian Girls', lang='en', latin='', year='2005', long=False,
-  yt='0TQPPGl-W8c', up='2012-03-27T02:37:30-07:00', sec=196, buy='jbbyJ', shops=dict(spotify='0f5EMjTvF0djc5gfvPRn0W', apple='1823883352', deezer='780779441', vk='vAP6V', zvuk='42311765'), cover='r_12.jpg', still='v1.jpg', clip='h1.mp4', at='50% 20%', g=.65,
+  yt='0TQPPGl-W8c', up='2012-03-27T02:37:30-07:00', sec=196, buy='jbbyJ', shops=dict(spotify='0f5EMjTvF0djc5gfvPRn0W', apple='1823883352', deezer='780779441', vk='vAP6V', zvuk='42311765'), cover='r_12.jpg', band='#f2a516;--on:#0b0507', still='v1.jpg', clip='h1.mp4', at='50% 20%', g=.65,
   p='125/v4/7c/78/c6/7c78c636-994b-4be9-6e9f-5c217bc0bc53/mzaf_16267367523124155782.plus.aac.p.m4a',
   en=dict(role='The debut single • 2005', h='The single that changed everything',
    desc='Russian Girls by Sasha Dith, 2005: the official video, a preview of the song and the story of the remake that took a Soviet pop line around the world.',
@@ -75,7 +75,7 @@ SONGS = [
     'In der Türkei wollte der Kulturminister das Video wegen freizügiger Szenen verbieten, so erzählt es Sasha. Die Musiksender antworteten mit doppelter Rotation, und der Track lief in den Urlaubshotels im ganzen Land. Danach folgten Touren durch Europa, Asien und Amerika.'],
    by='Autoren: Sascha Dith und Vitaly Okorokov.', marks=[('40 Mio.+', 'Aufrufe auf YouTube'), ('Nr. 1', 'in Russland, Polen und der Türkei'), ('8 Wochen', 'in den schwedischen Singlecharts, 2007')])),
  dict(slug='i-love-dance', name='I Love Dance', lang='en', latin='', year='2010', long=False,
-  yt='RvhyRdgbC7s', up='2012-03-28T03:21:36-07:00', sec=199, buy='iQ0cW', shops=dict(spotify='4Euk6NQwHGSdbOGUIkSj3e', apple='553420504', apple_ru='1886089229', deezer='940748551', yandex='41171616', vk='Zk4w2', zvuk='50230072'), cover='r_love2.jpg', still='v2.jpg', clip='h2.mp4', at='50% 20%', g=.71,
+  yt='RvhyRdgbC7s', up='2012-03-28T03:21:36-07:00', sec=199, buy='iQ0cW', shops=dict(spotify='4Euk6NQwHGSdbOGUIkSj3e', apple='553420504', apple_ru='1886089229', deezer='940748551', yandex='41171616', vk='Zk4w2', zvuk='50230072'), cover='r_love2.jpg', band='#c4127a', still='v2.jpg', clip='h2.mp4', at='50% 20%', g=.71,
   p='115/v4/39/4c/cd/394ccdcd-15d2-bdf8-f9a1-50593a10cf6a/mzaf_9259613149965948929.plus.aac.p.m4a',
   en=dict(role='Single • 2010', h='Three words that stuck',
    desc='I Love Dance by Sasha Dith: the official video, a preview of the song and how a radio hit from 2009 turned three slightly wrong words into a slogan.',
@@ -96,7 +96,7 @@ SONGS = [
     'Im Mai 2009 erreichte der Song Platz 19 der russischen Radiocharts von TopHit und blieb mindestens 25 Wochen auf der Liste. Auch bei Europa Plus stand er über ein halbes Jahr an der Spitze.'],
    by='Gesang: Janina.', marks=[('463.358', 'Radioeinsätze laut TopHit'), ('Nr. 19', 'der russischen Radiocharts, Mai 2009'), ('25 Wochen', 'oder länger in diesen Charts')])),
  dict(slug='ya-odna', name='Я одна', lang='ru', latin='Ya Odna', year='2010', long=False,
-  yt='cD1O7M5oKps', up='2012-06-21T11:30:09-07:00', sec=231, buy='PO7Jl', shops=dict(spotify='2Zmh8zBWoXVimqrZbpm7wx', apple='494705345', deezer='508648261', yandex='398059', vk='eQXu'), cover='r_odnasf.jpg', still='v3.jpg', clip='h3.mp4', at='60% 30%', g=.74,
+  yt='cD1O7M5oKps', up='2012-06-21T11:30:09-07:00', sec=231, buy='PO7Jl', shops=dict(spotify='2Zmh8zBWoXVimqrZbpm7wx', apple='494705345', deezer='508648261', yandex='398059', vk='eQXu'), cover='r_odnasf.jpg', band='#1b5285', still='v3.jpg', clip='h3.mp4', at='60% 30%', g=.74,
   p='221/v4/c1/fc/e2/c1fce26a-c18a-f486-72bb-3255050dffde/mzaf_1071420448163536103.plus.aac.p.m4a',
   en=dict(role='Blue Affair & Sasha Dith feat. Carlprit • 2010', h='A song that keeps coming back',
    desc='Я одна (Ya Odna) by Blue Affair & Sasha Dith feat. Carlprit: the official video, a preview of the song and the story of a hit that keeps coming back.',
@@ -117,7 +117,7 @@ SONGS = [
     'Noch Jahre später taucht der Song in den iTunes-Charts auf: Platz 10 in der Slowakei im August 2021, Platz 11 in Armenien im August 2026. 2024 veröffentlichte Sasha seine eigene neue Version, den Sasha First Remix.'],
    by='Gesang: Nadya. Rap: Carlprit.', marks=[('13 Mio.+', 'Aufrufe auf YouTube'), ('Nr. 10', 'bei iTunes in der Slowakei, 2021'), ('Nr. 11', 'bei iTunes in Armenien, 2026')])),
  dict(slug='ya-budu-s-toboy', name='Я буду с тобой', lang='ru', latin='Ya Budu S Toboy', year='2007', long=False,
-  yt='-WUdUHRnr7s', up='2012-03-28T11:48:14-07:00', sec=174, buy='bkHZF', shops=dict(spotify='61MBKXkpmwYsq3KPwCOYYo', apple='495470492', yandex='399713', vk='JjEPr'), cover='r_budu2.jpg', still='v4.jpg', clip='h4.mp4', at='70% 25%', g=.75,
+  yt='-WUdUHRnr7s', up='2012-03-28T11:48:14-07:00', sec=174, buy='bkHZF', shops=dict(spotify='61MBKXkpmwYsq3KPwCOYYo', apple='495470492', yandex='399713', vk='JjEPr'), cover='r_budu2.jpg', band='#0f6a80', still='v4.jpg', clip='h4.mp4', at='70% 25%', g=.75,
   p='221/v4/15/fb/30/15fb307a-935f-d9f8-a2a2-269ad88519f0/mzaf_1104472940923924543.plus.aac.p.m4a',
   en=dict(role='Blue Affair & Sasha Dith • 2007', h='The first song with Blue Affair',
    desc='Я буду с тобой (Ya Budu S Toboy) by Blue Affair & Sasha Dith, 2007: the official video, a preview and the story of a love song that is still in the charts.',
@@ -166,7 +166,7 @@ def page(s, l):
      {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Sasha Dith', 'item': f'{URL}{PRE[l]}/'}, {'@type': 'ListItem', 'position': 2, 'name': full, 'item': url}]}]
     alt = ''.join(f'<link rel="alternate" hreflang="{a}" href="{URL}{path(s, b)}">' for a, b in [*((x, x) for x in LANGS), ('x-default', 'en')])
     keys = ''.join(f'<a class="key{" lit" if x == l else ""}" href="{path(s, x)}" hreflang="{x}" lang="{x}"{" aria-current=page" if x == l else ""}><span>{UI[x]["name"]}</span></a>' for x in LANGS)
-    marks = '<section><dl class="marks">' + ''.join(f'<div><dt>{b}</dt><dd>{a}</dd></div>' for a, b in t['marks']) + '</dl></section>\n' if t['marks'] else ''
+    marks = f'<section class="band" style="--c:{s["band"]}"><dl class="marks">' + ''.join(f'<div><dt>{b}</dt><dd>{a}</dd></div>' for a, b in t['marks']) + '</dl></section>\n' if t['marks'] else ''
     buy = ''.join(f'<a class="glass" target="_blank" rel="noopener" href="{a}"><svg aria-hidden="true"><use href="/media/shops.svg#{k}"/></svg><span>{n}</span></a>' for k, n, a in shops(s, l))
     more = ''.join(f'<li><a href="{path(o, l)}"><div class="m"><img src="/media/{o["still"]}" style="--at:{o["at"]}" alt="{u["scene"].format(o["name"])}" loading="lazy" width="960" height="540"></div><span{mark(o, l)}>{o["name"]}</span><small>{o["year"]}</small></a></li>' for o in SONGS if o is not s)
     foot = FOOT.replace('"Folgen"', f'"{u["follow"]}"').replace('Cookie-Einstellungen', u['cookie'])
