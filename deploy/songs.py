@@ -167,7 +167,7 @@ def page(s, l):
     alt = ''.join(f'<link rel="alternate" hreflang="{a}" href="{URL}{path(s, b)}">' for a, b in [*((x, x) for x in LANGS), ('x-default', 'en')])
     keys = ''.join(f'<a class="key{" lit" if x == l else ""}" href="{path(s, x)}" hreflang="{x}" lang="{x}"{" aria-current=page" if x == l else ""}><span>{UI[x]["name"]}</span></a>' for x in LANGS)
     marks = '<section><dl class="marks">' + ''.join(f'<div><dt>{b}</dt><dd>{a}</dd></div>' for a, b in t['marks']) + '</dl></section>\n' if t['marks'] else ''
-    buy = ''.join(f'<a target="_blank" rel="noopener" href="{a}"><svg aria-hidden="true"><use href="/media/shops.svg#{k}"/></svg><span>{n}</span></a>' for k, n, a in shops(s, l))
+    buy = ''.join(f'<a class="glass" target="_blank" rel="noopener" href="{a}"><svg aria-hidden="true"><use href="/media/shops.svg#{k}"/></svg><span>{n}</span></a>' for k, n, a in shops(s, l))
     more = ''.join(f'<li><a href="{path(o, l)}"><div class="m"><img src="/media/{o["still"]}" style="--at:{o["at"]}" alt="{u["scene"].format(o["name"])}" loading="lazy" width="960" height="540"></div><span{mark(o, l)}>{o["name"]}</span><small>{o["year"]}</small></a></li>' for o in SONGS if o is not s)
     foot = FOOT.replace('"Folgen"', f'"{u["follow"]}"').replace('Cookie-Einstellungen', u['cookie'])
     return f'''<!DOCTYPE html>
@@ -185,9 +185,9 @@ def page(s, l):
 <div class="words"><h2>{t['h']}</h2>{''.join(f'<p>{x}</p>' for x in t['text'])}<p class="by">{t['by']}</p>
 <nav class="shops" aria-labelledby="shops"><h3 id="shops">{u['shops']}</h3>{buy}</nav></div></section>
 {marks}<section class="more"><h2>{u['more']}</h2><ul>{more}</ul><div class="keys"><a class="key" href="{u['singles']}"><span>{u['all']}</span></a></div></section>
-<section class="red"><h2>{u['bh']}</h2><p>{u['bp']}</p><a class="go" href="/#booking">{u['bb']}</a></section></main>
+<section class="red"><h2>{u['bh']}</h2><p>{u['bp']}</p><a class="go dk" href="/#booking"><span>{u['bb']}</span></a></section></main>
 {foot}
-<script src="/song.js" defer></script><script src="/consent.js" defer></script></body></html>
+<script src="/song.js" defer></script><script src="/glass.js" defer></script><script src="/consent.js" defer></script></body></html>
 '''
 
 def put(file, pattern, new, **kw):
