@@ -49,12 +49,12 @@ void main(){
   vec3 c=texture2D(map,cell.xy+clamp(q,.004,.996)*cell.zw).rgb;
   if(vid>.5)c=mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c)); // browsers hand video over undecoded
   // LED dots, fading with distance. While the screen grows to fill the view they give way to dots half the size, so the grid stays fine
-  float dot_=mix(smoothstep(.52,.2,length(fract(u*grid)-.5)),smoothstep(.52,.2,length(fract(u*grid*2.)-.5)),fill);
+  float dot_=1.-mix(smoothstep(.2,.52,length(fract(u*grid)-.5)),smoothstep(.2,.52,length(fract(u*grid*2.)-.5)),fill);
   float near=smoothstep(.16,.5,1./(fwidth(u.x*grid.x)*(4.+4.*fill)+.001));
   c*=mix(1.,.35+1.05*dot_,near*.75);
   vec2 e=min(u,1.-u);float edge=smoothstep(0.,.012,min(e.x,e.y));
   c*=1.05+min(amp,1.)*.4;c=c/(1.+max(max(c.r,max(c.g,c.b))-.8,0.)*.6);
-  if(mirror>.5)c*=.8*pow(1.-u.y,1.8)*edge;
+  if(mirror>.5)c*=.8*pow(max(1.-u.y,0.),1.8)*edge;
   c*=exp(-d*d*.0009);
   gl_FragColor=vec4(c*edge,1.);
 }`;
@@ -73,7 +73,7 @@ const screens=plan.map(([n,x,z,w,h,ry],i)=>{
 // Moving light beams
 const beamM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,
   uniforms:{amp:{value:0}},vertexShader:`varying vec2 u;varying vec3 c;void main(){u=uv;c=instanceColor;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform float amp;varying vec2 u;varying vec3 c;void main(){float x=abs(u.x-.5)*2.;float a=pow(1.-x,1.7)*pow(u.y,1.7)*(.42+amp*.9);gl_FragColor=vec4(c*a,a);}`});
+  fragmentShader:`uniform float amp;varying vec2 u;varying vec3 c;void main(){float x=abs(u.x-.5)*2.;float a=pow(max(1.-x,0.),1.7)*pow(max(u.y,0.),1.7)*(.42+amp*.9);gl_FragColor=vec4(c*a,a);}`});
 const NB=phone?8:14,bg=new T.PlaneGeometry(1,17,2,14);bg.translate(0,-8.5,0);
 {const p=bg.attributes.position;for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)*(.55-p.getY(i)*.2))}
 const beams=new T.InstancedMesh(bg,beamM,NB),D=new T.Object3D();
@@ -86,11 +86,14 @@ for(let i=0;i<NP;i++){pos[i*3]=(Math.random()-.5)*30;pos[i*3+1]=Math.random()*10
 const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pos,3));pg.setAttribute('seed',new T.BufferAttribute(seed,1));
 const pm=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{time:{value:0},amp:{value:0},dpr:{value:R.getPixelRatio()}},
   vertexShader:`uniform float time,amp,dpr;attribute float seed;varying float k;void main(){vec3 p=position;p.y=mod(p.y-time*(.25+seed*.5),10.)-3.1;p.x+=sin(time*.6+seed*40.)*.5;vec4 m=modelViewMatrix*vec4(p,1.);k=(.35+.65*sin(time*(2.+seed*5.)+seed*60.))*(.7+amp);gl_PointSize=dpr*(8.+seed*22.)/max(1.,-m.z);gl_Position=projectionMatrix*m;}`,
-  fragmentShader:`varying float k;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d)*max(k,0.);gl_FragColor=vec4(vec3(1.,.72,.42)*a*1.3,a);}`});
+  fragmentShader:`varying float k;void main(){float d=length(gl_PointCoord-.5);float a=(1.-smoothstep(0.,.5,d))*max(k,0.);gl_FragColor=vec4(vec3(1.,.72,.42)*a*1.3,a);}`});
 const pts=new T.Points(pg,pm);pts.frustumCulled=false;S.add(pts);
 
 const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,cam));
-const bloom=new UnrealBloomPass(new T.Vector2(256,256),.55,.7,.62);comp.addPass(bloom);comp.addPass(new OutputPass());
+const bloom=new UnrealBloomPass(new T.Vector2(256,256),.55,.7,.62);
+// One broken pixel would be blurred into a big black box, so only sane values reach the glow
+bloom.materialHighPassFilter.fragmentShader=bloom.materialHighPassFilter.fragmentShader.replace('texture2D( tDiffuse, vUv )','min(max(texture2D( tDiffuse, vUv ),vec4(0.)),vec4(64.))');
+comp.addPass(bloom);comp.addPass(new OutputPass());
 
 // The logo stands above the main screen and the PLAY and CUE keys below it: far and off put the screen exactly between them
 let W=0,H=0,far=16,off=0,lift=0,px=0;const LOOK=phone?-1:-.45,HALF=Math.tan(cam.fov*Math.PI/360),logo=document.querySelector('.front h1'),keys=document.querySelector('.cdj');
