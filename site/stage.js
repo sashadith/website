@@ -14,10 +14,12 @@ const cam=new T.PerspectiveCamera(42,1,.1,90);
 const FLOOR=-2.72;
 
 // Screens: a landscape main screen with portrait LED towers curving around it
-const vids={};
+// iPhones only keep a clip running that is part of the page, so the clips sit in the hero in a barely visible corner
+const vids={},reel=document.createElement('div');reel.setAttribute('aria-hidden','true');reel.style.cssText='position:absolute;left:0;bottom:0;width:4px;height:4px;overflow:hidden;opacity:.01;pointer-events:none';cv.after(reel);
 function video(n){
   if(vids[n])return vids[n];
-  const v=document.createElement('video');Object.assign(v,{src:`media/${n}.mp4`,poster:`media/${n}.jpg`,muted:true,loop:true,playsInline:true,preload:'auto'});
+  const v=document.createElement('video');for(const a of['muted','playsinline','disableremoteplayback'])v.setAttribute(a,'');v.tabIndex=-1;v.style.cssText='position:absolute;inset:0;width:4px;height:4px';Object.assign(v,{src:`media/${n}.mp4`,poster:`media/${n}.jpg`,muted:true,loop:true,playsInline:true,preload:'auto'});
+  reel.append(v);
   const still=new T.TextureLoader().load(`media/${n}.jpg`);still.colorSpace=T.SRGBColorSpace;
   const o=vids[n]={v,tex:still};
   if(!calm){v.addEventListener('playing',()=>{const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;o.tex=t;o.vid=1},{once:true});v.play().catch(()=>{})}
@@ -80,7 +82,7 @@ function fitScreen(){const f=logo.parentElement.offsetTop,a=f+logo.offsetTop+log
   far=Math.max(h*H/(2*HALF*Math.max(120,b-a)),w*H/(2*HALF*W*(phone?.88:.7)));
   cam.clearViewOffset();cam.position.set(0,-.8,far);cam.lookAt(0,LOOK,0);cam.updateMatrixWorld();const at=y=>(1-new T.Vector3(0,y,0).project(cam).y)/2*H;off=(a+b)/2-at(.1);
   // On phones the main screen stands right above the keys; the towers and the beams keep their height
-  if(phone){const o=b+13-at(.1-h/2);lift=Math.max(0,(o-off)/(at(0)-at(1)));off=o}}
+  if(phone){const o=b+3-at(.1-h/2);lift=Math.max(0,(o-off)/(at(0)-at(1)));off=o}}
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return;W=w;H=h;R.setSize(w,h,false);comp.setPixelRatio(R.getPixelRatio());comp.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();fitScreen()}
 let mx=0,my=0,cx=0,cy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 
@@ -109,6 +111,7 @@ function frame(now){
     const f=i?0:ease(cl((p-.35)/.3));
     s.a.position.y=s.y+(i?(s.e-.25)*1.5+lift:0);s.a.position.z=s.z+(i?s.e*.6:0);
     s.b.position.set(s.a.position.x,2*FLOOR-s.a.position.y,s.a.position.z);
+    const o=s.o;if(o.vid&&o.v.currentTime!==o.t){o.t=o.v.currentTime;o.tex.needsUpdate=true} // Safari does not report new frames of a hidden clip
     for(const m of[s.a.material.uniforms,s.b.material.uniforms]){m.map.value=s.o.tex;m.vid.value=s.o.vid?1:0;m.amp.value=s.e*(1-f*.6);m.time.value=t;m.fill.value=f}
   });
   kick+=(lead-kick)*.35;slow+=(lead-slow)*.03;const hit=cl((kick-slow)*3);
@@ -129,5 +132,8 @@ function frame(now){
 }
 const ask=()=>{if(!run&&vis){run=true;requestAnimationFrame(frame)}};
 const born=performance.now();
+// Low Power Mode refuses to start clips by itself: try again with every touch and when the page comes back
+const clips=()=>{if(vis&&!calm&&!document.hidden)Object.values(vids).forEach(o=>o.v.paused&&o.v.play().catch(()=>{}))};
+for(const e of['touchend','click','keydown','pageshow'])addEventListener(e,clips,{passive:true});document.addEventListener('visibilitychange',clips);
 new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(!vis)dock(1);Object.values(vids).forEach(o=>vis&&!calm?o.v.play().catch(()=>{}):o.v.pause());ask()}).observe(hero);
 ask();document.documentElement.classList.add('live');

@@ -1,4 +1,4 @@
-// On phones the round PLAY button stays at the bottom left. At the end of the red contact section it glides to the right and stays there.
+// On phones the round PLAY button stays at the bottom right. At the end of the red contact section it is set down and stays there.
 const b=document.getElementById('mini'),head=b.parentNode,book=document.getElementById('booking'),mq=matchMedia('(max-width:760px)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const spot=document.createElement('div');spot.id='spot';book.append(spot);
 let io;
