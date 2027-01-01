@@ -13,11 +13,11 @@
 .lp{--d:min(55vw,820px);position:absolute;z-index:-1;right:calc(var(--d)*-.13);top:50%;width:var(--d);height:var(--d);margin-top:calc(var(--d)/-2);border-radius:50%;box-shadow:0 40px 110px #000c,0 0 0 1px #ffffff1f}
 .lp *{position:absolute;border-radius:50%}.lp>*,.lp div>div,.lp .v{inset:0;width:100%;height:100%}
 .turn{animation:turn 5.4s linear infinite paused}.play .turn{animation-play-state:running}@keyframes turn{to{transform:rotate(1turn)}}
-.face{opacity:0;transition:opacity .6s}.face.on{opacity:1}
-.face .v{max-width:none;object-fit:cover;filter:saturate(1.35) brightness(.95)}
+.lp .face{opacity:0;transition:opacity .6s}.lp .face.on{opacity:1}
+.lp .v{max-width:none;object-fit:cover;filter:saturate(1.35) brightness(.95)}
 /* grooves, the gaps between the tracks and the run-out */
-.face::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#0b0809 38.4%,#0000 38.9%,#0000 41%,#0009 41.4%,#0000 42%,#0000 57.6%,#0008 58%,#0000 58.6%,#0000 76%,#0008 76.4%,#0000 77%,#0000 96.6%,#0009 98.4%,#0006),repeating-radial-gradient(closest-side,#05040652 0 .32%,#05040600 .5% .78%,#05040652 .98%)}
-.face .c{z-index:1;inset:31.5%;width:37%;height:37%;max-width:none;object-fit:cover}
+.lp .face::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#0b0809 38.4%,#0000 38.9%,#0000 41%,#0009 41.4%,#0000 42%,#0000 57.6%,#0008 58%,#0000 58.6%,#0000 76%,#0008 76.4%,#0000 77%,#0000 96.6%,#0009 98.4%,#0006),repeating-radial-gradient(closest-side,#05040652 0 .32%,#05040600 .5% .78%,#05040652 .98%)}
+.lp .c{z-index:1;inset:31.5%;width:37%;height:37%;max-width:none;object-fit:cover}
 .turn::after{content:"";position:absolute;inset:49.1%;border-radius:50%;background:#050406;box-shadow:0 0 0 1px #ffffff3d}
 /* the light stays where it is while the record turns */
 .shine{background:conic-gradient(from 28deg,#fff0 0 5%,#ffffff4d 11%,#fff0 18% 31%,#ffffff1f 36%,#fff0 42% 55%,#ffffff42 61%,#fff0 68% 82%,#ffffff1a 87%,#fff0 93%);-webkit-mask:radial-gradient(closest-side,#0000 38.5%,#000 39.5%);mask:radial-gradient(closest-side,#0000 38.5%,#000 39.5%)}

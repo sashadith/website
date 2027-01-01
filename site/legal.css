@@ -2,5 +2,5 @@ body{margin:0;background:#050406;color:#d9d3d4;font:400 17px/1.65 "Golos Text",A
 .logo img{display:block;width:170px;height:auto}main{max-width:68ch;margin-top:40px;overflow-wrap:break-word}
 h1,h3{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;color:#f6f2f1;line-height:1}
 h1{font-size:clamp(56px,9vw,104px);margin:0 0 28px;line-height:.95}h3{font-size:30px;margin:44px 0 12px}p{margin:0 0 14px}h1+p,h1+p~p{margin-bottom:14px}
-a{color:#f6f2f1}a:focus-visible{outline:3px solid #ff5a2b;outline-offset:4px}li{margin-bottom:10px}
-button[data-consent]{font:inherit;color:#f6f2f1;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+a{color:#f6f2f1;font-weight:700;text-decoration:none}a:hover{color:#ff5a5f}a:focus-visible{outline:3px solid #ff5a2b;outline-offset:4px}li{margin-bottom:10px}
+button[data-consent]{font:inherit;color:#f6f2f1;background:none;border:0;padding:0;font-weight:700;cursor:pointer}
