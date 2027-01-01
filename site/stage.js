@@ -21,16 +21,30 @@ function video(n){
   const v=document.createElement('video');for(const a of['muted','playsinline','disableremoteplayback'])v.setAttribute(a,'');v.tabIndex=-1;v.style.cssText='position:absolute;inset:0;width:4px;height:4px';Object.assign(v,{src:`media/${n}.mp4`,poster:`media/${n}.jpg`,muted:true,loop:true,playsInline:true,preload:'auto'});
   reel.append(v);
   const still=new T.TextureLoader().load(`media/${n}.jpg`);still.colorSpace=T.SRGBColorSpace;
-  const o=vids[n]={v,tex:still};
-  if(!calm){v.addEventListener('playing',()=>{const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;o.tex=t;o.vid=1},{once:true});v.play().catch(()=>{})}
+  const o=vids[n]={v,tex:still,n};
+  if(!calm){v.addEventListener('playing',()=>{const t=new T.VideoTexture(v);t.colorSpace=T.SRGBColorSpace;o.tex=t;o.vid=1},{once:true});play(o)}
   return o;
 }
+// Low Power Mode lets no clip start before a touch. Until then the screens run from contact sheets of the same clips, 12 pictures a second
+const SHEET={main:[8,9,72],t1:[9,5,45],t2:[9,5,45],t3:[9,5,45],t6:[9,5,45]};
+function play(o){
+  if(o.at!=null&&!o.vid)o.v.currentTime=o.at; // the clip takes over where the sheet is
+  o.v.play().catch(e=>{
+    if(e.name!=='NotAllowedError'||o.vid||o.load||!SHEET[o.n])return;o.load=1;
+    new T.TextureLoader().load(`media/${o.n}-reel.webp`,t=>{if(o.vid)return;t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=false;t.minFilter=T.LinearFilter;o.tex=t;o.sheet=SHEET[o.n];o.from=performance.now()})})
+}
+const WHOLE=new T.Vector4(0,0,1,1),cell=new T.Vector4();
+function part(o,now){
+  if(o.vid||!o.sheet)return WHOLE;
+  const[c,r,n]=o.sheet,k=Math.floor((now-o.from)/1000*12)%n;o.at=Math.max(0,k)/12;const i=Math.max(0,k);
+  return cell.set((i%c)/c,1-(Math.floor(i/c)+1)/r,1/c,1/r);
+}
 const vs=`uniform float bend,lift;varying vec2 u;varying float d;void main(){u=uv;vec3 p=position;p.z+=p.x*p.x*bend;vec4 m=modelViewMatrix*vec4(p,1.);d=-m.z;gl_Position=projectionMatrix*m;}`;
-const fs=`uniform sampler2D map;uniform float amp,time,mirror,fill,vid;uniform vec2 grid;varying vec2 u;varying float d;
+const fs=`uniform sampler2D map;uniform float amp,time,mirror,fill,vid;uniform vec2 grid;uniform vec4 cell;varying vec2 u;varying float d;
 void main(){
   vec2 q=u;
   if(mirror>.5){q.x+=sin(u.y*70.+time*1.6)*.006+sin(u.y*23.-time)*.008;}
-  vec3 c=texture2D(map,q).rgb;
+  vec3 c=texture2D(map,cell.xy+clamp(q,.004,.996)*cell.zw).rgb;
   if(vid>.5)c=mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c)); // browsers hand video over undecoded
   vec2 g=fract(u*grid)-.5;                                  // LED dots, fading with distance and when the screen fills the view
   float dot_=smoothstep(.52,.2,length(g));
@@ -48,7 +62,7 @@ const plan=phone
 const screens=plan.map(([n,x,z,w,h,ry],i)=>{
   const g=new T.PlaneGeometry(w,h,24,1),o=video(n);
   const mk=mirror=>new T.ShaderMaterial({vertexShader:vs,fragmentShader:fs,transparent:!!mirror,blending:mirror?T.AdditiveBlending:T.NormalBlending,depthWrite:!mirror,
-    uniforms:{map:{value:o.tex},amp:{value:0},time:{value:0},mirror:{value:mirror},fill:{value:0},vid:{value:0},lift:{value:0},bend:{value:i?.02:.012},grid:{value:new T.Vector2(w*26,h*26)}}});
+    uniforms:{map:{value:o.tex},amp:{value:0},time:{value:0},mirror:{value:mirror},fill:{value:0},vid:{value:0},cell:{value:new T.Vector4(0,0,1,1)},lift:{value:0},bend:{value:i?.02:.012},grid:{value:new T.Vector2(w*26,h*26)}}});
   const a=new T.Mesh(g,mk(0)),b=new T.Mesh(g,mk(1));
   a.position.set(x,i?.35:.1,z);a.rotation.y=b.rotation.y=ry;b.scale.y=-1;b.material.side=T.DoubleSide;
   S.add(a,b);return{a,b,o,h,y:a.position.y,z,e:0};
@@ -112,7 +126,7 @@ function frame(now){
     s.a.position.y=s.y+(i?(s.e-.25)*1.5+lift:0);s.a.position.z=s.z+(i?s.e*.6:0);
     s.b.position.set(s.a.position.x,2*FLOOR-s.a.position.y,s.a.position.z);
     const o=s.o;if(o.vid&&o.v.currentTime!==o.t){o.t=o.v.currentTime;o.tex.needsUpdate=true} // Safari does not report new frames of a hidden clip
-    for(const m of[s.a.material.uniforms,s.b.material.uniforms]){m.map.value=s.o.tex;m.vid.value=s.o.vid?1:0;m.amp.value=s.e*(1-f*.6);m.time.value=t;m.fill.value=f}
+    const pt=part(o,now);for(const m of[s.a.material.uniforms,s.b.material.uniforms]){m.map.value=s.o.tex;m.vid.value=s.o.vid?1:0;m.cell.value.copy(pt);m.amp.value=s.e*(1-f*.6);m.time.value=t;m.fill.value=f}
   });
   kick+=(lead-kick)*.35;slow+=(lead-slow)*.03;const hit=cl((kick-slow)*3);
   beamM.uniforms.amp.value=on?kick*.8:.12;pm.uniforms.time.value=t;pm.uniforms.amp.value=hit*2;
@@ -133,7 +147,7 @@ function frame(now){
 const ask=()=>{if(!run&&vis){run=true;requestAnimationFrame(frame)}};
 const born=performance.now();
 // Low Power Mode refuses to start clips by itself: try again with every touch and when the page comes back
-const clips=()=>{if(vis&&!calm&&!document.hidden)Object.values(vids).forEach(o=>o.v.paused&&o.v.play().catch(()=>{}))};
+const clips=()=>{if(vis&&!calm&&!document.hidden)Object.values(vids).forEach(o=>o.v.paused&&play(o))};
 for(const e of['touchend','click','keydown','pageshow'])addEventListener(e,clips,{passive:true});document.addEventListener('visibilitychange',clips);
-new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(!vis)dock(1);Object.values(vids).forEach(o=>vis&&!calm?o.v.play().catch(()=>{}):o.v.pause());ask()}).observe(hero);
+new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(!vis)dock(1);Object.values(vids).forEach(o=>vis&&!calm?play(o):o.v.pause());ask()}).observe(hero);
 ask();document.documentElement.classList.add('live');

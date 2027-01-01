@@ -11,4 +11,4 @@
 .key:not(.xl)::before{background-image:var(--d)}.key:not(.xl,.lit,[aria-selected=true],[aria-pressed=true])::after{background:rgb(var(--g)/.6)}
 .key:is(.lit,[aria-selected=true],[aria-pressed=true]){color:#fff;--g:255 30 58}.key.key:is(.lit,[aria-selected=true],[aria-pressed=true])::before{background-image:var(--r)}
 .key:active{transform:rotate(-2deg) scale(.96)}.keys{gap:18px}
-@media(max-width:760px){.keys{gap:12px}.single .keys{gap:2px}.key.xl{font-size:44px;min-height:84px;padding:4px 66px 0 32px}}
+@media(max-width:760px){.keys{gap:12px}.key.xl{font-size:44px;min-height:84px;padding:4px 66px 0 32px}.single .keys{display:flex;flex-wrap:nowrap;gap:14px}.single .key.xl{font-size:min(36px,6.5vw);min-height:2.2em;padding:3px 1.05em 0 .5em}.single .key::before{inset:-3px -5px}}

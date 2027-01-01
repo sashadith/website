@@ -136,11 +136,12 @@ footer{background:#080607;position:relative;z-index:2;padding:7vh var(--pad) 26p
 
 @media(max-width:760px){
  .front{top:72px;bottom:calc(9vh - 10px)}h1{width:min(80vw,41vh)}.cdj button{width:58px;height:58px}
+ .single{bottom:calc(84px + env(safe-area-inset-bottom))}
  .pin::after{background:linear-gradient(#05040600 50%,#050406e0 90%,#050406)}
  .fan{flex-direction:column;height:auto;margin:0;gap:8px}.fan a{flex:none;height:27vh;transform:none}.fan a.on{height:27vh}
  .fan .m{inset:0;transform:none}.fan .m>*{filter:none;transform:none}.fan .v{display:none}.fan .h,.fan a:first-child .h{opacity:1;left:18px;bottom:16px;font-size:clamp(50px,15vw,74px);font-style:italic}
  .deck{gap:18px}.deck .skip{width:44px;height:44px}#wave{height:37px}
- .about{padding-top:78vw}.about>img{width:100%;height:120vw}.about::after{background:linear-gradient(var(--bg),#0000 12vw,#0000 55vw,#060507 112vw)}.bio{max-width:none}
+ .about{padding-top:calc(78vw + 50px)}.about>img{width:100%;height:120vw;transform-origin:50% 0}.about::after{background:linear-gradient(var(--bg),#0000 5vw,#0000 68vw,#060507 112vw)}.bio{max-width:none}
  form{grid-template-columns:1fr}label:nth-of-type(3){grid-column:auto}
  .mix svg{transform-origin:50% 50%}.mix a:hover svg{transform:scale(1.2)}.copy{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;font-size:min(13px,2.95vw)}.copy.copy :is(a,button){margin-left:0}
  .bio .keys{flex-wrap:nowrap;gap:clamp(8px,3.2vw,16px)}.bio .key{font-size:min(30px,7vw);min-height:50px;padding:3px min(22px,5vw) 0 min(13px,3.2vw)}
