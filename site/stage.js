@@ -39,6 +39,8 @@ function part(o,now){
   const[c,r,n]=o.sheet,k=Math.floor((now-o.from)/1000*12)%n;o.at=Math.max(0,k)/12;const i=Math.max(0,k);
   return cell.set((i%c)/c,1-(Math.floor(i/c)+1)/r,1/c,1/r);
 }
+// On phones the main screen is 4:3: it shows the middle three quarters of the clip
+const crop=c=>phone?c.set(c.x+c.z*.125,c.y,c.z*.75,c.w):c;
 const vs=`uniform float bend,lift;varying vec2 u;varying float d;void main(){u=uv;vec3 p=position;p.z+=p.x*p.x*bend;vec4 m=modelViewMatrix*vec4(p,1.);d=-m.z;gl_Position=projectionMatrix*m;}`;
 const fs=`uniform sampler2D map;uniform float amp,time,mirror,fill,vid;uniform vec2 grid;uniform vec4 cell;varying vec2 u;varying float d;
 void main(){
@@ -57,7 +59,7 @@ void main(){
   gl_FragColor=vec4(c*edge,1.);
 }`;
 const plan=phone
- ?[['main',0,0,5.76,3.24,0],['t1',-2.75,-1,2.5,4.45,.5],['t2',2.75,-1,2.5,4.45,-.5],['t3',-4.7,3.2,2.3,4.1,.8],['t6',4.7,3.2,2.3,4.1,-.8]]
+ ?[['main',0,0,5.76,4.32,0],['t1',-2.75,-1,2.5,4.45,.5],['t2',2.75,-1,2.5,4.45,-.5],['t3',-4.7,3.2,2.3,4.1,.8],['t6',4.7,3.2,2.3,4.1,-.8]]
  :[['main',0,0,8.6,4.84,0],['t1',-6.15,1.15,2.9,5.15,.42],['t2',6.15,1.15,2.9,5.15,-.42],['t3',-8.9,3,2.9,5.15,.72],['t6',8.9,3,2.9,5.15,-.72],['t5',-10.9,5.7,2.9,5.15,1.02],['t4',10.9,5.7,2.9,5.15,-1.02]];
 const screens=plan.map(([n,x,z,w,h,ry],i)=>{
   const g=new T.PlaneGeometry(w,h,24,1),o=video(n);
@@ -91,12 +93,12 @@ const comp=new EffectComposer(R);comp.addPass(new RenderPass(S,cam));
 const bloom=new UnrealBloomPass(new T.Vector2(256,256),.55,.7,.62);comp.addPass(bloom);comp.addPass(new OutputPass());
 
 // The logo stands above the main screen and the PLAY and CUE keys below it: far and off put the screen exactly between them
-let W=0,H=0,far=16,off=0,lift=0;const LOOK=phone?-1:-.45,HALF=Math.tan(cam.fov*Math.PI/360),logo=document.querySelector('.front h1'),keys=document.querySelector('.cdj');
+let W=0,H=0,far=16,off=0,lift=0,px=0;const LOOK=phone?-1:-.45,HALF=Math.tan(cam.fov*Math.PI/360),logo=document.querySelector('.front h1'),keys=document.querySelector('.cdj');
 function fitScreen(){const f=logo.parentElement.offsetTop,a=f+logo.offsetTop+logo.offsetHeight+10,b=f+keys.offsetTop-22,[,,,w,h]=plan[0];
   far=Math.max(h*H/(2*HALF*Math.max(120,b-a)),w*H/(2*HALF*W*(phone?.88:.7)));
   cam.clearViewOffset();cam.position.set(0,-.8,far);cam.lookAt(0,LOOK,0);cam.updateMatrixWorld();const at=y=>(1-new T.Vector3(0,y,0).project(cam).y)/2*H;off=(a+b)/2-at(.1);
-  // On phones the main screen stands right above the keys; the towers and the beams keep their height
-  if(phone){const o=b+3-at(.1-h/2);lift=Math.max(0,(o-off)/(at(0)-at(1)));off=o}}
+  // On phones the main screen stands right above the keys; the beams keep their height and the towers hang 100 px higher than them
+  if(phone){const o=b+3-at(.1-h/2);px=1/(at(0)-at(1));lift=Math.max(0,(o-off)*px);off=o}}
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(w===W&&h===H)return;W=w;H=h;R.setSize(w,h,false);comp.setPixelRatio(R.getPixelRatio());comp.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();fitScreen()}
 let mx=0,my=0,cx=0,cy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 
@@ -123,10 +125,10 @@ function frame(now){
     if(on){const[a,b]=bands[i];let q=0;for(let k=a;k<b;k++)q+=bins[k];v=Math.pow(q/(b-a)/255,2.4)*1.15}
     s.e+=(v-s.e)*(v>s.e?.5:.1);if(!i)lead=s.e;
     const f=i?0:ease(cl((p-.35)/.3));
-    s.a.position.y=s.y+(i?(s.e-.25)*1.5+lift:0);s.a.position.z=s.z+(i?s.e*.6:0);
+    s.a.position.y=s.y+(i?(s.e-.25)*1.5+lift+(phone?100*px*(far-s.z)/far:0):0);s.a.position.z=s.z+(i?s.e*.6:0);
     s.b.position.set(s.a.position.x,2*FLOOR-s.a.position.y,s.a.position.z);
     const o=s.o;if(o.vid&&o.v.currentTime!==o.t){o.t=o.v.currentTime;o.tex.needsUpdate=true} // Safari does not report new frames of a hidden clip
-    const pt=part(o,now);for(const m of[s.a.material.uniforms,s.b.material.uniforms]){m.map.value=s.o.tex;m.vid.value=s.o.vid?1:0;m.cell.value.copy(pt);m.amp.value=s.e*(1-f*.6);m.time.value=t;m.fill.value=f}
+    const pt=part(o,now);for(const m of[s.a.material.uniforms,s.b.material.uniforms]){m.map.value=s.o.tex;m.vid.value=s.o.vid?1:0;m.cell.value.copy(pt);if(!i)crop(m.cell.value);m.amp.value=s.e*(1-f*.6);m.time.value=t;m.fill.value=f}
   });
   kick+=(lead-kick)*.35;slow+=(lead-slow)*.03;const hit=cl((kick-slow)*3);
   beamM.uniforms.amp.value=on?kick*.8:.12;pm.uniforms.time.value=t;pm.uniforms.amp.value=hit*2;
