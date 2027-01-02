@@ -16,9 +16,10 @@ const FLOOR=phone?-2.12:-2.72; // on phones right below the main screen, so its 
 // Screens: a landscape main screen with portrait LED towers curving around it
 // iPhones only keep a clip running that is part of the page, so the clips sit in the hero in a barely visible corner
 const vids={},reel=document.createElement('div');reel.setAttribute('aria-hidden','true');reel.style.cssText='position:absolute;left:0;bottom:0;width:4px;height:4px;overflow:hidden;opacity:.01;pointer-events:none';cv.after(reel);
+// The seven clips load at the same time, so they are kept small (about 4 MB in all): larger ones stood still on slow lines
 function video(n){
   if(vids[n])return vids[n];
-  const v=document.createElement('video');for(const a of['muted','playsinline','disableremoteplayback'])v.setAttribute(a,'');v.tabIndex=-1;v.style.cssText='position:absolute;inset:0;width:4px;height:4px';Object.assign(v,{src:`media/${n}.mp4`,poster:`media/${n}.jpg`,muted:true,loop:true,playsInline:true,preload:'auto'});
+  const v=document.createElement('video');for(const a of['muted','playsinline','disableremoteplayback'])v.setAttribute(a,'');v.tabIndex=-1;v.style.cssText='position:absolute;inset:0;width:4px;height:4px';Object.assign(v,{src:`media/hero-${n}.mp4`,poster:`media/${n}.jpg`,muted:true,loop:true,playsInline:true,preload:'auto'});
   reel.append(v);
   const still=new T.TextureLoader().load(`media/${n}.jpg`);still.colorSpace=T.SRGBColorSpace;
   const o=vids[n]={v,tex:still,n};
@@ -26,10 +27,11 @@ function video(n){
   return o;
 }
 // Low Power Mode lets no clip start before a touch. Until then the screens run from contact sheets of the same clips, 12 pictures a second
-const SHEET={main:[8,9,72],t1:[9,5,45],t2:[9,5,45],t3:[9,5,45],t6:[9,5,45]};
+const SHEET={main:[8,9,72],t1:[9,5,45],t2:[9,5,45],t3:[9,5,45],t4:[9,5,45],t5:[9,5,45],t6:[9,5,45]};
 function play(o){
   if(o.at!=null&&!o.vid)o.v.currentTime=o.at; // the clip takes over where the sheet is
   o.v.play().catch(e=>{
+    if(e.name==='AbortError')return void setTimeout(clips,500); // interrupted while loading, not refused
     if(e.name!=='NotAllowedError'||o.vid||o.load||!SHEET[o.n])return;o.load=1;
     new T.TextureLoader().load(`media/${o.n}-reel.webp`,t=>{if(o.vid)return;t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=false;t.minFilter=T.LinearFilter;o.tex=t;o.sheet=SHEET[o.n];o.from=performance.now()})})
 }
