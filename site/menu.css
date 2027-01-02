@@ -1,0 +1,30 @@
+/* Menu: one word in the corner, opens full screen with a clip per section */
+header{position:fixed;z-index:9;inset:0 0 auto;pointer-events:none}header>*{pointer-events:auto}header a{display:block}
+header{display:flex;justify-content:flex-end;padding:22px var(--pad)}
+.mb{border:0;background:none;padding:10px 0;cursor:pointer;display:flex;align-items:center;gap:16px;font:italic 900 44px/1 var(--big);text-transform:uppercase;text-shadow:0 2px 14px #000c}
+.mb b{display:grid;gap:7px;width:46px;transform:skewX(-12deg)}.mb b i{height:6px;background:var(--red);box-shadow:0 1px 8px #000b;transition:transform .35s var(--out);transform-origin:right}.red .mb:not(.x) b i{background:var(--ink)}.mb b i+i{transform:scaleX(.6)}.mb:hover b i+i{transform:none}
+dialog.full{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow:hidden}
+dialog.full::backdrop{background:none}
+.full .bg>*{position:absolute;inset:0 0 0 34%;width:66%;height:100%;object-fit:cover;object-position:50% 22%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);opacity:0;transform:scale(1.06);transition:opacity .45s,transform .9s var(--out)}
+.full .bg>.s{opacity:1;transform:none}
+.full nav{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);width:max-content;max-width:100%}
+.full nav a{padding:.03em .12em .03em 0;color:var(--ink);transition:color .2s,transform .5s var(--out)}
+.full nav span{display:block;font:italic 900 min(23vh,17vw)/.86 var(--big);text-transform:uppercase;text-shadow:0 4px 34px #050406b0}
+.full nav a.s{color:var(--red);transform:translateX(.35em)}
+.full .x{position:absolute;z-index:1;top:22px;right:var(--pad)}
+@media(prefers-reduced-motion:no-preference){
+.full[open]{animation:wipe .6s var(--out)}@keyframes wipe{from{clip-path:polygon(120% 0,140% 0,120% 100%,100% 100%)}to{clip-path:polygon(-30% 0,140% 0,120% 100%,-50% 100%)}}
+.full[open] nav a{animation:rise .7s var(--out) backwards;animation-delay:calc(.08s + var(--n)*.06s)}@keyframes rise{from{transform:translateX(-40vw)}}}
+
+/* Pause button once the CDJ keys are out of view */
+#mini{--c:36 230 96;position:fixed;right:22px;bottom:22px;width:58px;height:58px;border:0;border-radius:50%;cursor:pointer;display:flex;gap:6px;align-items:center;justify-content:center;background:radial-gradient(circle at 42% 32%,#322c2d,#1d191a 48%,#0f0c0d 80%);box-shadow:0 0 0 3px #0a0808,0 0 0 6px rgb(var(--c)/.4),0 0 14px rgb(var(--c)/.2);transition:box-shadow .2s,transform .1s}.on #mini,.pre #mini,#mini:hover{box-shadow:0 0 0 3px #0a0808,0 0 0 6px rgb(var(--c)),0 0 26px rgb(var(--c)/.6)}
+.live:has(.front:not([inert])) #mini{display:none}#mini i{width:6px;height:18px;background:var(--ink)}html:not(.on,.pre) #mini i{width:0;height:0;background:none;border:solid transparent;border-width:11px 0 11px 18px;border-left-color:var(--ink);margin-left:5px}html:not(.on,.pre) #mini i+i{display:none}#mini:active{transform:scale(.95)}
+@media(min-width:761px){#videos,#music{scroll-margin-top:36px}}
+@media(max-width:760px){
+ header{padding-top:0;top:14px}.full .x{top:14px}.mb{font-size:36px}#booking{scroll-margin-top:26px}
+ .full .bg>*{inset:0;width:100%;clip-path:none}.full .bg>.s{opacity:.5}.full nav span{font-size:min(15vh,25vw)}
+ /* Bottom right while scrolling; park.js sets it down at the end of the red contact section */
+ #mini{right:calc(var(--pad) + 4px);bottom:calc(20px + env(safe-area-inset-bottom));width:46px;height:46px}
+ .book #mini{position:absolute;bottom:20px}
+ #spot{position:absolute;right:calc(var(--pad) + 4px);bottom:20px;width:46px;height:46px;pointer-events:none}
+}
